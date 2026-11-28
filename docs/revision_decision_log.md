@@ -1,0 +1,41 @@
+# Revision decision log
+
+Each row: issue → evidence (see `docs/audit_report.md`) → options → author decision → files changed.
+
+Status key:
+- **PENDING:** awaiting the author.
+- **WORKING DEFAULT:** the recommended option, carried into the Phase 2 plan; becomes DECIDED only when Mohammad approves the plan at Gate 2.
+- **DECIDED:** decided, not yet implemented.
+- **DONE:** implemented and committed.
+
+## Gate 1 (opened and answered 2026-11-28)
+
+| ID | Issue | Severity | Evidence | Option taken / recommended | Alternatives | Status | Files changed |
+|---|---|---|---|---|---|---|---|
+| G1 | Target journal | — | audit "Candidate journals" | Choose after Phase 3. Lead candidates: *CR:PI* (scenarios A/B), *eNeuro* Negative Results (null). Frontiers excluded unless nothing else fits. | *Psychology and Aging*, *ANC*, *Exp Brain Res*, *RSOS* | DECIDED (defer choice) | — |
+| G2 | Preprint | — | — | Keep `manuscript-biorxiv.qmd` in sync with `manuscript.qmd` throughout. Preprint-first vs. direct submission decided later. | — | DECIDED | — |
+| G3 | Authorship | — | Sun et al. CRediT | Dastgheib (first), Seitz, Bennett. Further authors pending Seitz and Bennett. | — | DECIDED (placeholder for additions) | — |
+| G5 | Device | — | Author; Sun et al. Equipment | Same Current Designs "Grip Force" device for all; 100 Hz logging | — | DECIDED (fact recorded) | — |
+| C1 | Epoch is the pre-stimulus gauge segment | Critical | audit §C1, D2–D3 | (v3) Spectral feedback hold, 1.00 s to gauge end; time-domain no-feedback hold, 3.0–4.35 s; trials rebuilt from col4. The single 1.00–4.35 s spectral window is withdrawn (gaps). | Published epoch as robustness only | WORKING DEFAULT | — |
+| C2 | Ramp dominates; 8–12 Hz validity (update rate) | Critical | audit §C2; `docs/diagnostics/` | Decide after the update-rate diagnostic | Rename band; force-variability index | PENDING (needs diagnostic) | — |
+| C3 | Raw power z-scored; MVC and green-band level in normalization | Critical | audit §C3, D3 | (v3) Normalize by held force (CV spectrum); log; within/between split; robust z; held force % MVC as a covariate | Target-normalized; absolute units plus log MVC | WORKING DEFAULT | — |
+| C4 | Post hoc ±3.5 screen | Critical | audit §C4 | Raw-signal artifact rule fixed in the plan; report the original null | — | WORKING DEFAULT | — |
+| C5 | Accuracy confounds bias and sensitivity | Critical | audit §C5; Sun et al. criterion result | P("different") primary | Accuracy primary with categorical difficulty | WORKING DEFAULT | — |
+| C6 | Within/between not separated | Critical | audit §C6 | Decomposition plus random slope | — | WORKING DEFAULT | — |
+| M1 | Visual probe timing uses contrast as seconds | Major | audit §M1 | Remove windowed outputs and Supp S2; rebuild timing from the task code | — | WORKING DEFAULT | — |
+| M2 | Trial index counted, not read from col4 | Major | audit §M2 | Group by col4; assert = trial_num | — | PENDING (needs diagnostic) | — |
+| M3–M5 | Hypothesis–test alignment; grip framing; no primary test | Major | audit §M3–M5 | Settle in the Phase 2 plan | — | PENDING (Phase 2) | — |
+| M6 | Methods describe analyses not run (incl. the adherence metric from Sun et al.) | Major | audit §M6 | Rewrite the Methods to match the code after Phase 3; compute adherence here or cite Sun et al. | — | PENDING | — |
+| M8 | ML comparability and baseline | Major | audit §M8 | Rebuild per the plan | Drop ML from the main text | PENDING (Phase 2) | — |
+| M9 | Outputs with no generating code | Major | audit §M9 | Recreate code in the repo or drop the numbers | — | PENDING | — |
+| M10–M11 | Counts and cohort flow vs. Sun et al. (70 → 68; 66 per task; 64 both) | Major | audit §M10–M11 | One flow from code, anchored to Sun et al. | — | PENDING (needs diagnostic) | — |
+| M12 | 450 ms is the RT cutoff, not the prompt time | Major (wording) | task code; Sun et al. | Reword (prompt at 250 ms) | — | DECIDED | — |
+| M13 | Power analysis copied from the parent study | Major | Sun et al. | Remove; state the sample was fixed by the parent study | Simulation sensitivity | WORKING DEFAULT | — |
+| M14 | Overlap statement; wrong `sun2026modulation` entry; text recycled from Sun et al. | Major | audit §M14 | Overlap statement; cite the preprint (https://doi.org/10.31234/osf.io/wjerv_v1); condense the shared Methods | — | DECIDED | — |
+| M18 | LC exploratory analysis | Major | audit §M18 | Cut | Supplement with definitions | WORKING DEFAULT | — |
+| M19 | Pupil arousal check | Opportunity | audit §M19 | Remove arousal language | Pupil covariate (needs approval) | WORKING DEFAULT | — |
+| M22 | README/portfolio claims | Major | audit §M22 | Align, or remove from the archived release | — | PENDING | — |
+| m-hand | Grip hand (left, non-dominant) not reported | Minor | Sun et al. Task | Add to Methods | — | DECIDED | — |
+| D3 | Low-grip "precision noise" / "overshoot" claims refuted by the green-band feedback design | Major | audit D3 | Delete the claims; describe the gauge bands in the Methods | — | DECIDED | — |
+| D1–D2 | Frame-locked sampling; ~70-ms gaps between segments | Major | audit D1–D2 | Describe as "sampled once per video frame (~100 Hz)"; no spectra across segment gaps | — | DECIDED | — |
+| D4 | Floor clipping at zero | Minor | audit D4 | Report the share of zero samples; exclude windows touching the floor | — | PENDING (needs diagnostic) | — |

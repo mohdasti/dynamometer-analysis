@@ -34,3 +34,7 @@ reports/trial_coverage.csv
 reports/figures/
 
 **/*.quarto_ipynb
+# Phase 1 diagnostics contain participant-level rows; never commit them (public repo)
+reports/diagnostics/
+# Quarto/Typst render logs
+manuscript/*.log
