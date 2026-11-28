@@ -1,9 +1,10 @@
 # Phase 1 audit: "Can Grip-Force Dynamics Track Perceptual Strain?"
 
 **Status:** Phase 1 is complete. This is Gate 1. No analysis code or output has been changed.
-**Version:** v4 (2026-11-28).
+**Version:** v5 (2026-11-28).
 - v2 folded in the author's Gate 1 answers and the parent-study preprint (Sun, Dastgheib, et al., 2026).
 - v3 adds the device-polling function `HandgripDisplayCurrentDesign_windows9.m`, which the author supplied. It revises the C1 recommendation and the C3 normalization recommendation.
+- **v5 adds the results of the read-only diagnostics on the real data (section R, below). They resolve C2 negatively, explain all four "artifact" participants, and change the recommendation for the paper as a whole.**
 - v4 adds the full task-code folder (`lc-aging/aim-1/task-code`). The supplied `cogdisc_task_v11c_1_eyetrack_AS.m` and `HandgripDisplayCurrentDesign_windows9.m` are byte-identical to the copies audited earlier. The folder adds D7–D10: **more than one dynamometer was in use**, and its serial number is logged per run.
 
 The full list of changes is at the end of this file.
@@ -11,7 +12,7 @@ The full list of changes is at the end of this file.
 - the manuscript PDF and supplement PDF (rendered 2026-06-26/27);
 - the task code `cogdisc_task_v11c_1_eyetrack_AS.m`, which is in `mohdasti/modeling-pupil-DDM/02_pupillometry_analysis/`;
 - the parent-study preprint: Sun, Dastgheib, Hu, Bennett, Zhang, Maniscalco, Peters, and Seitz (2026), *Effects of Handgrip Effort on Perceptual Judgments and Metacognitive Performance in Older Adults* (Word-generated PDF dated 2026-10-19; no DOI on the PDF).
-**Companion files:** `docs/number_provenance.csv` (61 entries) and `docs/diagnostics/diag_A1-A4_simulation.png` with its CSVs. Also `scripts/diagnostics/phase1_epoch_diagnostics.py`, a read-only diagnostic that runs on the real data.
+**Companion files:** `docs/number_provenance.csv` (62 entries) and `docs/diagnostics/diag_A1-A4_simulation.png` with its CSVs. Also `scripts/diagnostics/phase1_epoch_diagnostics.py`, a read-only diagnostic that runs on the real data.
 
 ## How this audit was done, and its limit
 
@@ -36,7 +37,119 @@ A sixth problem limits interpretation of the 8–12 Hz band itself. The publishe
 
 The device-polling function (v3, D1–D6) adds two facts that reshape the fix. Force is recorded with unrecorded gaps once the gauge ends, so only the 1–2.9 s feedback hold supports spectra. And the "target" participants aimed at was a green band (40–55% and 5–15% MVC), which explains the apparent low-grip "overshoot" and argues for normalizing by the force actually held.
 
+**v5, after the real-data diagnostics (section R):** the published "tremor" feature cannot measure physiological tremor in these recordings. The force is stored in 64-unit steps, and the logged value repeats on most frames. Across participants, the feature mostly tracks one step relative to each person's target, that is, grip strength (ρ = .61). The four "artifact" participants are two practice-block mix-ups, one set of spliced restart files, and one very weak grip. **The paper's central claim is not recoverable in its current form.** What remains measurable is coarser: held force, ramp timing, slow variability, and drift after feedback ends. See Gate 1b.
+
 The defensible outcome may be a careful null, or a small, bias-type association measured in a properly defined steady-state window. Either is publishable if framed honestly. The current framing is not defensible.
+
+---
+
+## R. Real-data diagnostic results (v5)
+
+**Source.** Read-only scripts run by the author on the full data on 2026-11-28 (`reports/diagnostics/phase1/`, gitignored):
+- 534 grip files and 15,728 trials;
+- 1,286 `_logP.txt` task logs;
+- the analysis trial table.
+
+Numbers below are copied from those outputs, or computed from the trial-level CSVs in the results zip.
+
+### R1. The force signal cannot resolve physiological tremor. The 8–12 Hz "tremor" feature mostly measures quantization. (Resolves C2. Critical.)
+- **Quantization.** The smallest nonzero step in the logged force is **64 raw units (AU) in every trial**. The median step is 64–65 AU at high grip, and 1,043 high-grip trials have a median step of 128 AU. 64 AU is one step of a 10-bit scale on a 16-bit axis.
+  - One step is a median **1.2% of the target at high grip** (participant range up to 4.5%).
+  - It is a median **9.3% of the target at low grip** (up to 36%).
+- **Repeats.** The logged value is identical to the previous frame in a median **78% of gauge samples at high grip** and **90% at low grip** (`frac_repeated`).
+  - The "effective update rate" in the scanner is a median of about 17 Hz (IQR about 10–23 Hz). Outside the scanner it is about 47 Hz.
+  - That number mostly reflects how often force crosses a step boundary. It is not necessarily the device's report rate; the two cannot be separated with these data.
+- **Consequence.**
+  - An oscillation smaller than one step (about 1.2% of target at high grip) leaves no trace except occasional one-step toggles.
+  - A force signal that changes value on only about one frame in five carries almost no information at 8–12 Hz.
+  - Physiological tremor in steady isometric force is generally reported to be small relative to the force held [CITATION NEEDED], so it is at or below this resolution.
+- **The decisive check.** Across participants, the median published "tremor" power rises with the size of one quantization step relative to that participant's target:
+  - **Spearman ρ = .61 at high grip** (64 participants, *p* < .001);
+  - **ρ = .37 at low grip** (64 participants, *p* = .002);
+  - figure `quantization_vs_tremor.png`, local only.
+
+  The step-to-target ratio is fixed by the participant's MVC (one step / [0.40 × MVC]). Most of the between-person variance in the published predictor is therefore **1/MVC²**, which is grip strength, not tremor.
+- **What this means for the published result (hypothesis, to be tested in Phase 3).** The tremor z-score was pooled across participants with random intercepts only (C6). The published "higher tremor → lower accuracy" association (OR = 0.64) may largely be a "weaker grip → lower accuracy" association. Adding log MVC, or splitting within- from between-participant variance, tests this directly.
+- **Verdict.** The Tremor Instability Hypothesis **cannot be tested with these recordings**. The 8–12 Hz feature must not be called tremor in any version of the paper.
+
+### R2. The published "tracking" feature measures the ramp. (Confirms C2 for 0.5–3 Hz.)
+- At high grip, published 0.5–3 Hz power correlates **ρ = .60 with ramp speed** (1 / time from 10% to 90% of target). It correlates **ρ = −.09** with the same band measured in the feedback hold (1.0 s to gauge end).
+- Published 8–12 Hz power correlates ρ = .45 with the feedback-hold version, so it is partly ramp-free. But it is quantization-limited (R1).
+
+### R3. The epoch, the gaps, and the task timing match the code. (Confirms C1, D2, D9, D10.)
+- **Gauge segment** (the published epoch): median 2.921 s (1st–99th percentile 2.909–2.970).
+- **Full recorded trial:** median 4.637 s.
+- **Unrecorded gaps** between segments: median 0.104 s (0.075–0.139). That is larger than my code-based estimate of 70–80 ms.
+- **Event intervals from 18,862 logged trials** (medians): gauge 3.000 s, blank 0.250, fixation 0.510, stimuli 0.710, relax 0.260.
+  - The response prompt is therefore 0.26 s after probe offset (M12).
+  - RT measured from response-screen onset: median 0.904 s. 1.29% of RTs are under 200 ms (Sun et al. report removing 1.37% for this rule).
+- **Sampling clock:** median frame interval 0.0100 s. Missed flips are rare (median share of long intervals 0; 95th percentile 0.7%).
+
+### R4. The green band, not the drawn line, set the held force. (Confirms D3.)
+
+| | High grip | Low grip |
+|---|---|---|
+| Mean force in the feedback hold (% MVC) | 42.7 | 10.6 |
+| Force as a multiple of the drawn line | 1.07 | 2.13 |
+| Median share of samples inside the green band | 92% (mean 84%) | 100% (mean 97%) |
+
+The low-grip "overshoot" is instructed behavior. Remove the "precision noise near 5%" rationale.
+
+### R5. After the feedback disappears, force drifts in opposite directions by grip.
+- From the feedback hold to the no-feedback hold before the probe, mean force changes by **−1.9% of target at high grip** and **+8.0% at low grip** (medians).
+- This drift is measurable, coarse, and closest in time to the decision. It is a candidate grip-state variable (see Gate 1b).
+
+### R6. All four "artifact" participants are explained, and none is a recording artifact. (Resolves C4; new C7.)
+
+| Participant | What the files show | Why the published pipeline produced extreme "tremor" |
+|---|---|---|
+| **BAP166**, **BAP171** | Their only "oddball" grip files are in `OutsideScanner` and are **pre-scan practice blocks**, not the scanner task: 5 trials per file, 7 or 9 segments per trial (force also recorded during the two response screens, as in the practice script), and 2–4 restart files per session and run. | `_segment_run` keeps 3 segments per trial (gauge plus two 295-row response segments). Response-screen segments, with the hand relaxed, are counted as "trials". The counted index goes 1, 4, 7, … for real trials; **32 trials in 4 runs are misaligned**, and 40 trials have more than one kept segment. Behavioral trials are then joined to the wrong grip data. Restart files for the same session and run are merged (next row). |
+| **BAP176** | Restarted runs. Session 2, run 1 has **3 files** (23, 30, and 30 trials); run 2 has **2 files** (4 and 30 trials). | The pipeline groups samples by subject, session, run, and trial index, **without the source file**. Trial *k* from two or three files is spliced into one signal, and the splice edges create broadband power. |
+| **BAP139** | Lowest MVC of all participants: **3,553 AU** (median of 69 participants: 13,577). | One 64-AU step is 4.5% of the high target and 36% of the low target. Its normalized "tremor" is quantization noise scaled by 1/MVC² (R1). Its data are genuine; the feature is invalid for it. |
+
+- With log scaling, the largest within-arm z falls from 38.6 to 5.2. That confirms C3: the "z ≈ 48.5 artifacts" were a scaling effect layered on the data-handling errors above.
+
+### R7. Trial alignment. (Resolves M2.)
+- Outside BAP166 and BAP171, every trial's counted index equals its column-4 trial number.
+- No gauge segment has fewer than 100 rows, so in-scanner files are aligned.
+- The fix is still required: group by column 4 and by source file, and refuse duplicate files for the same run unless one is chosen by an explicit rule.
+
+### R8. Device. (Narrows D7; the author's Gate 1 answer holds for the scanner.)
+- In-scanner task logs: **560 of 584 runs record S/N 4115258** (MR-compatible). The other 24 runs, from 7 participants (BAP135, BAP159, BAP176, BAP178, BAP183, BAP186, BAP193), come from an older log version with no S/N field.
+- No in-scanner run records a different device.
+- The "participants who used more than one device" list printed by the first version of `phase1_device_log_check.py` was a **script bug**: a blank S/N and a missing S/N were counted as two devices. The script is fixed in v5.
+- The 677 `OutsideScanner` task logs are practice runs.
+
+### R9. Participant and trial flow, and MVC. (M10, M11.)
+
+| Stage | Participants | Trials (high / low) |
+|---|---|---|
+| v3 behavioral trials (aud + vis, after Sun et al. cleaning) | 67 | 18,099 (9,210 / 8,889) |
+| Analysis table (BAP168 and BAP172 have no grip files) | 65 | 13,759 (7,001 / 6,758) |
+| With band power (BAP196, negative MVC, drops) | 64 | 13,582 (6,911 / 6,671) |
+| After the ±3.5 screen | 64 | 13,545 (6,888 / 6,657) |
+
+- The screen removed 23 high-grip trials (BAP139, BAP166, BAP171, BAP176) and 14 low-grip trials (BAP139, BAP166, BAP171).
+- v3's 67 participants matches the dissertation's "67 retained". Sun et al.'s 68 refers to participants with at least one task after their own cleaning.
+- **MVC (new).** 16 of 69 participants have more than one MVC value across their in-scanner runs (log headers). The manuscript and Sun et al. state that the Session 2 MVC was used for both sessions. Either the statement or the data are wrong for those 16. Check which value v3's `mvc` column holds.
+
+### R10. References. (Item 44, machine-checked.)
+
+| Status | Count |
+|---|---|
+| OK | 35 |
+| No DOI | 7 |
+| Needs a check | 13 |
+
+The ones needing a check:
+- **Wrong DOI:**
+  - `plummer2011`: the DOI resolves to a cerebral-palsy gait-scale paper.
+  - `chainani2016`: the DOI resolves to a harbor-seal diet paper.
+  - `virtanen2020scipy`: the DOI is the *Author Correction*, not the article.
+- **Wrong article number:** `chong2024` (157 in the bib; Crossref says 214).
+- **DOI not found on Crossref (404):** `doumas2009`, `dudzinska2017`, `morrison2005`. Verify each one by hand.
+- **Year mismatches (online vs. print; minor):** `mather2016neural`, `ross2020`, `vangerven2004`, `vandervoort2002`.
+- **Title differences only (capitalization or subtitle; minor):** `enoka1988`, `plummer2012effects`.
 
 ---
 
@@ -285,6 +398,23 @@ Whether the 8–12 Hz band is usable now turns on two numbers the diagnostic rep
 
 ---
 
+### C7 (v5). Practice files and duplicate run files enter the pipeline
+*New; found by the real-data diagnostics (R6, R7).*
+
+**Location.** `scripts/gripforce_io.py`: `OUTSIDE_SCANNER_SUBJECTS` (L32), `_segment_run` (L175–199), and the grouping keys in `gripforce_features.py` (`TRIAL_GROUP_COLS`, L18).
+
+**Evidence.**
+- BAP166's and BAP171's only grip files are pre-scan practice blocks (R6). They were allow-listed in commit `2427586` as relocated scanner data.
+- Restart files for the same subject, session, and run (BAP166, BAP171, BAP176) are merged sample-by-sample, because the source file is not part of the grouping key.
+
+**Why it matters.** These errors produced the extreme values that the ±3.5 screen later removed. They contaminate any feature computed from these participants.
+
+**Fix (Phase 3).**
+- Remove the allowlist. BAP166 and BAP171 have no scanner grip data.
+- Key all grip data by source file, and take the trial number from column 4.
+- Choose one file per run by a written rule (for example, the complete 30-trial file recorded last), logged in the flow table.
+- Assert that each analysed trial has exactly one gauge segment.
+
 ## MAJOR issues
 
 **M1. The visual probe-timing bug (new).**
@@ -509,11 +639,11 @@ The paper needs one flow diagram. It should start from Sun et al.'s 70 → 68 an
 | 2 | Ramp in epoch | **Confirmed**. In the published example traces, zero force plus the ramp make up roughly 40–60% of the samples Welch uses. | C1, C2 |
 | 3 | Filter attenuates 0.5 Hz edge | **Refuted** for attenuation (97% at 0.78 Hz). The issue is non-stationarity. | C2 |
 | 4 | Welch settings | **Confirmed, worse**: one segment per trial | M21 |
-| 5 | Device bandwidth | **Open**: no documentation; traces suggest a low update rate | C2 |
+| 5 | Device bandwidth | **Resolved (v5): fails.** 64-AU (10-bit) steps; value repeats on 78–90% of frames; 8–12 Hz is not resolvable | R1 |
 | 6 | Normalization 1/F² | **Confirmed** | C3 |
 | 7 | Time on task | **Confirmed untested** | M20 |
 | 8 | Force level | **Confirmed untested** | M20 |
-| 9 | Screen dependence and timing | **Confirmed**; post hoc per git | C4 |
+| 9 | Screen dependence and timing | **Confirmed**; post hoc per git. v5: every removed participant is explained by a data problem | C4, R6 |
 | 10 | z computed with outliers | **Confirmed**; plus raw (not log) power | C3 |
 | 11 | Defensible alternative | Options given | C4 |
 | 12 | Tracking hypothesis test | **Confirmed mismatch**; untestable pre-stimulus | M3 |
@@ -526,7 +656,7 @@ The paper needs one flow diagram. It should start from Sun et al.'s 70 → 68 an
 | 19 | Separate vs. pooled models | **Confirmed**: Methods misdescribe | M6 |
 | 20 | Convergence | **Not reported** | M7 |
 | 21–24 | Predictive validation | **All confirmed** | M8 |
-| 25 | Counts | **Confirmed** (mostly) | M10 |
+| 25 | Counts | **Confirmed**; flow table filled from data | M10, R9 |
 | 26 | Cohort consistency | **Confirmed inconsistent** (Sun et al.: 70 → 68; 66 per task; 64 both) | M11 |
 | 27 | Response timing | **Wording error**: the prompt is at 250 ms; the 450 ms is the RT cutoff | M12 |
 | 28 | "Oddball" | **Confirmed** | Minor |
@@ -545,7 +675,7 @@ The paper needs one flow diagram. It should start from Sun et al.'s 70 → 68 an
 | 41 | Figures | **Confirmed** | Minor, M23 |
 | 42 | Supplement | **Confirmed** | Minor |
 | 43 | Metadata | **Confirmed** | Minor |
-| 44 | References | **Partly checked**; DOI pass pending | Minor |
+| 44 | References | **Checked (v5)**: 3 wrong DOIs, 3 not found, 1 wrong article number, 4 year mismatches | R10 |
 | 45 | Reproducibility | **Fails** | M9, Minor |
 
 **New issues not on the checklist:**
@@ -661,3 +791,38 @@ Sources for this table:
 - **D10:** RT is timed from response-screen onset; confirms M12.
 - New read-only script `scripts/diagnostics/phase1_device_log_check.py`.
 - Added two requests: the location of the `_logP.txt`/`.mat` files, and (optional) the MVC script.
+
+## Gate 1b: decision needed after the real-data results (v5)
+
+The diagnostics remove the paper's central construct. Before Phase 2, Mohammad (with Aaron and Ilana) needs to choose what this paper is. My recommendation comes first.
+
+**(A) Recommended: a grip-state paper with an honest measurement section.**
+- **Question:** does the measurable pre-stimulus grip state predict same/different decisions within participants, separating bias from sensitivity (P("different"))? The grip-state variables are:
+  - held force as % MVC in the feedback hold;
+  - force onset latency and rise time;
+  - slow force variability (detrended CV in the feedback hold);
+  - force drift after the feedback disappears.
+- **Measurement section:** why this setup cannot resolve 8–12 Hz tremor (quantization, repeats, gaps), with the R1 evidence. This is useful to anyone running a handgrip-effort design in an MRI scanner.
+- The tremor hypothesis is dropped. The original analysis is reported briefly as superseded, together with its history (C4).
+- **Fit:** *CR:PI*, or *eNeuro* if the grip-state effects are null. A measurement-focused version could also suit a methods journal (not yet checked).
+
+**(B) A short methods or negative-results report only.** It would show that the published spectral pipeline, applied to this recording setup, measures quantization, ramp kinetics, and data-handling errors rather than tremor. No new behavioral question.
+
+**(C) No separate paper.** Fold the measurable grip-state covariates (held force, drift) into the existing psychometric/pupil chapter of the same cohort, and archive this repository's analysis as superseded.
+
+Under any option:
+- Fix the pipeline errors (C7).
+- Correct or withdraw public claims (README, portfolio, Zenodo record; M22).
+- Keep the preprint offline until the revision is done.
+
+## Changes in v5 (same day)
+
+- Added section R (real-data diagnostics) and Gate 1b.
+- **C2:** resolved negatively. The 8–12 Hz feature is dominated by quantization and grip strength (R1).
+- **C4:** resolved. All four outlier participants are explained by practice files, spliced restart files, or a very low MVC (R6).
+- **New C7:** practice files and duplicate run files enter the pipeline (R6, R7).
+- **M2:** resolved (alignment errors confined to BAP166/BAP171).
+- **D7:** narrowed to one recorded in-scanner device; fixed a device-script bug that had produced a spurious "two devices" list.
+- **M10/M11:** flow table filled (R9); new MVC inconsistency for 16 participants.
+- **Item 44:** DOI results (R10).
+- `phase1_device_log_check.py` fixed (blank vs. missing S/N).

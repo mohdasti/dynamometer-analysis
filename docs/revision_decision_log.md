@@ -15,15 +15,15 @@ Status key:
 | G1 | Target journal | — | audit "Candidate journals" | Choose after Phase 3. Lead candidates: *CR:PI* (scenarios A/B), *eNeuro* Negative Results (null). Frontiers excluded unless nothing else fits. | *Psychology and Aging*, *ANC*, *Exp Brain Res*, *RSOS* | DECIDED (defer choice) | — |
 | G2 | Preprint | — | — | Keep `manuscript-biorxiv.qmd` in sync with `manuscript.qmd` throughout. Preprint-first vs. direct submission decided later. | — | DECIDED | — |
 | G3 | Authorship | — | Sun et al. CRediT | Dastgheib (first), Seitz, Bennett. Further authors pending Seitz and Bennett. | — | DECIDED (placeholder for additions) | — |
-| G5 | Device | — | Author; Sun et al.; task code L2–3, L48 | **Revised v4:** three accepted devices (MR-compatible 4115258 and 4113735; non-MR 4115263), logged per run; tabulate before the artifact rule | — | PENDING (needs logs) | — |
+| G5 | Device | — | Author; Sun et al.; task code; R8 | **v5:** in-scanner logs record only S/N 4115258 (560/584 runs; the other 24 runs predate S/N logging). The author's "same device" answer holds for the scanner. | — | DECIDED (fact) | — |
 | C1 | Epoch is the pre-stimulus gauge segment | Critical | audit §C1, D2–D3 | (v3) Spectral feedback hold, 1.00 s to gauge end; time-domain no-feedback hold, 3.0–4.35 s; trials rebuilt from col4. The single 1.00–4.35 s spectral window is withdrawn (gaps). | Published epoch as robustness only | WORKING DEFAULT | — |
-| C2 | Ramp dominates; 8–12 Hz validity (update rate) | Critical | audit §C2; `docs/diagnostics/` | Decide after the update-rate diagnostic | Rename band; force-variability index | PENDING (needs diagnostic) | — |
+| C2 | Ramp dominates; 8–12 Hz validity | Critical | audit §C2, R1–R2 | **Resolved (v5):** 8–12 Hz is quantization- and MVC-dominated (ρ = .61 with step/target); not tremor. Drop the tremor construct. | — | DECIDED by data | — |
 | C3 | Raw power z-scored; MVC and green-band level in normalization | Critical | audit §C3, D3 | (v3) Normalize by held force (CV spectrum); log; within/between split; robust z; held force % MVC as a covariate | Target-normalized; absolute units plus log MVC | WORKING DEFAULT | — |
-| C4 | Post hoc ±3.5 screen | Critical | audit §C4 | Raw-signal artifact rule fixed in the plan; report the original null | — | WORKING DEFAULT | — |
+| C4 | Post hoc ±3.5 screen | Critical | audit §C4, R6 | Report the original null and the screen's history. The four excluded participants are explained by data errors (BAP166/171 practice files; BAP176 spliced restarts) and quantization (BAP139). | — | DECIDED by data (reporting: WORKING DEFAULT) | — |
 | C5 | Accuracy confounds bias and sensitivity | Critical | audit §C5; Sun et al. criterion result | P("different") primary | Accuracy primary with categorical difficulty | WORKING DEFAULT | — |
 | C6 | Within/between not separated | Critical | audit §C6 | Decomposition plus random slope | — | WORKING DEFAULT | — |
 | M1 | Visual probe timing uses contrast as seconds | Major | audit §M1 | Remove windowed outputs and Supp S2; rebuild timing from the task code | — | WORKING DEFAULT | — |
-| M2 | Trial index counted, not read from col4 | Major | audit §M2 | Group by col4; assert = trial_num | — | PENDING (needs diagnostic) | — |
+| M2 | Trial index counted, not read from col4 | Major | audit §M2, R7 | Misalignment confined to BAP166/171 (32 trials, 4 runs). Fix: key by source file and col4. | — | DECIDED | — |
 | M3–M5 | Hypothesis–test alignment; grip framing; no primary test | Major | audit §M3–M5 | Settle in the Phase 2 plan | — | PENDING (Phase 2) | — |
 | M6 | Methods describe analyses not run (incl. the adherence metric from Sun et al.) | Major | audit §M6 | Rewrite the Methods to match the code after Phase 3; compute adherence here or cite Sun et al. | — | PENDING | — |
 | M8 | ML comparability and baseline | Major | audit §M8 | Rebuild per the plan | Drop ML from the main text | PENDING (Phase 2) | — |
@@ -39,7 +39,11 @@ Status key:
 | D3 | Low-grip "precision noise" / "overshoot" claims refuted by the green-band feedback design | Major | audit D3 | Delete the claims; describe the gauge bands in the Methods | — | DECIDED | — |
 | D1–D2 | Frame-locked sampling; ~70-ms gaps between segments | Major | audit D1–D2 | Describe as "sampled once per video frame (~100 Hz)"; no spectra across segment gaps | — | DECIDED | — |
 | D4 | Floor clipping at zero | Minor | audit D4 | Report the share of zero samples; exclude windows touching the floor | — | PENDING (needs diagnostic) | — |
-| D7 | Multiple dynamometers; S/N per run in `_logP.txt` | Major (feeds C2–C4) | audit D7 | Tabulate device by run; add device as a covariate/stratum; device-aware artifact rule | — | PENDING (needs logs) | — |
+| D7 | Multiple dynamometers accepted by the code | Minor (v5) | audit D7, R8 | Only one device recorded in the scanner; report the S/N in the Methods | — | DECIDED | — |
 | D8 | Response prompt was "Different?" Y/N | Minor (feeds C5) | audit D8 | Describe exactly in the Methods | — | DECIDED | — |
 | D9 | 6 identical + 24 offset trials per run; TR-locked jitter | Minor | audit D9 | Describe design and jitter from the code and logs | — | DECIDED | — |
 | D10 | RT timed from response-screen onset | Major (feeds M12) | audit D10 | Correct "locked to probe onset" unless v3 re-referenced | — | PENDING (check v3 dictionary) | — |
+| C7 | Practice files (BAP166/171) and duplicate restart files (BAP166/171/176) enter the pipeline | Critical | audit §C7, R6 | Remove the allowlist; key by source file and col4; one-file-per-run rule; assert one gauge segment per trial | — | DECIDED | — |
+| R9-MVC | 16 of 69 participants have more than one MVC across in-scanner runs, against "Session 2 MVC used for both sessions" | Major | audit R9 | Check v3 `mvc`; correct the text or the data | — | PENDING | — |
+| R10 | Wrong DOIs (plummer2011, chainani2016, virtanen2020scipy), 3 DOIs not found, chong2024 article number | Minor | audit R10 | Fix in Phase 4 from publisher pages | — | DECIDED | — |
+| G1b | What this paper is, now that the tremor construct is gone | — | audit Gate 1b | (A) Grip-state paper (held force, ramp timing, slow variability, post-feedback drift → P("different")) with a measurement section | (B) Methods/negative report; (C) fold into the psychometric/pupil chapter | PENDING (Mohammad, Aaron, Ilana) | — |

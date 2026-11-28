@@ -102,6 +102,41 @@ STEPS
 
 ---
 
+## PROMPT 1c — Add the v5 audit update (real-data results)
+
+```text
+TASK: Replace four audit files and one diagnostic script with their v5 versions, then commit. Do not change any other file.
+
+REPOSITORY ROOT: dynamometer-analysis
+SOURCE FOLDER: ~/Downloads/phase1_audit_bundle_v5/   (unzip phase1_audit_bundle_v5.zip there first)
+
+RULES
+- Do NOT edit, reformat, or "improve" any other file.
+- Do NOT run any notebook, quarto render, or analysis script.
+- Do NOT copy anything from reports/diagnostics/ into the repository (participant-level data; public repo).
+- Do NOT push. Do NOT merge.
+- If any step fails, STOP and report the exact error text.
+
+STEPS
+1. Run: git branch --show-current          -> must print revision/phase1-audit. Otherwise STOP.
+2. Run: git log -1 --format=%s             -> must start with "Phase 1 audit v4". Otherwise STOP and report.
+3. Run: git status --porcelain             -> must print nothing. Otherwise STOP and report.
+4. Copy (overwrite) EXACTLY:
+   ~/Downloads/phase1_audit_bundle_v5/docs/audit_report.md          -> docs/audit_report.md
+   ~/Downloads/phase1_audit_bundle_v5/docs/number_provenance.csv    -> docs/number_provenance.csv
+   ~/Downloads/phase1_audit_bundle_v5/docs/revision_decision_log.md -> docs/revision_decision_log.md
+   ~/Downloads/phase1_audit_bundle_v5/docs/cursor_prompts_phase1.md -> docs/cursor_prompts_phase1.md
+   ~/Downloads/phase1_audit_bundle_v5/scripts/diagnostics/phase1_device_log_check.py -> scripts/diagnostics/phase1_device_log_check.py
+5. Run: git add docs/audit_report.md docs/number_provenance.csv docs/revision_decision_log.md docs/cursor_prompts_phase1.md scripts/diagnostics/phase1_device_log_check.py
+6. Run: git status --porcelain
+   Expected exactly 5 lines, all starting with "M ". If anything else appears, STOP and report.
+7. Run:
+   git commit -m "Phase 1 audit v5: real-data diagnostic results; Gate 1b opened" -m "Read-only. 8-12 Hz feature shown to be quantization/MVC-dominated; outlier participants explained; device-script S/N bug fixed. No analysis code, notebook, manuscript, or output changed."
+8. Run: git show --stat HEAD   and report the output (5 files).
+```
+
+---
+
 ## PROMPT 2 — Run the read-only diagnostics on the real data
 
 ```text

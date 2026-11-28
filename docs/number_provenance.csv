@@ -3,7 +3,7 @@ P01,Abstract (Methods),N ≈ 64,analytic N,typed in YAML abstract,manuscript.qmd
 P02,Abstract (Methods),mean age 69.5,sample age,hard-coded in sample-counts chunk (age_mean <- 69.5),_manuscript-content.qmd L61,INHERITED,"Sun et al. (2026) Table 1 per-task value (N = 66), not computed for the grip sample."
 P03,Abstract (Methods),5% / 40% MVC,grip targets,task code constants lo_gf_per/hi_gf_per,cogdisc_task_v11c_1_eyetrack_AS.m L139-140,MATCH,
 P04,Abstract (Methods),0.5–3.0 Hz; 8.0–12.0 Hz,band edges,code constants,scripts/gripforce_features.py L13-14,PARTIAL,Bins actually integrated are 0.78–2.73 Hz and 8.20–11.72 Hz (nperseg=256 at 100 Hz).
-P05,Abstract (Methods),37 trials; < 0.4% per arm; |z| > 3.5; max z ≈ 48.5,outlier screen,37 inline in Methods; typed in abstract; 48.5 typed everywhere,sample-counts chunk; commit 8f430b1 message,PARTIAL,"37/23/14 reproducible from code; 48.5 appears in no output file (only a commit message). <0.4% per arm consistent (23/6911=0.33%, 14/6671=0.21%)."
+P05,Abstract (Methods),37 trials; < 0.4% per arm; |z| > 3.5; max z ≈ 48.5,outlier screen,37 inline in Methods; typed in abstract; 48.5 typed everywhere,sample-counts chunk; commit 8f430b1 message,PARTIAL,"37/23/14 reproducible from code; 48.5 appears in no output file (only a commit message). <0.4% per arm consistent (23/6911=0.33%, 14/6671=0.21%). v5: the removed participants are explained by practice files (BAP166/171), spliced restart files (BAP176), and quantization at very low MVC (BAP139); not recording artifacts."
 P06,Abstract (Results),"LRT χ²(2) = 7.34, p = .025",high-grip LRT,typed in abstract; inline in Results,results-stats chunk; reports/sensitivity_outlier_screen.csv,MATCH (post-screen),"Pre-screen value (same code, no screen) was χ² p = .447; see audit B9."
 P07,Abstract (Results),"OR = 0.64, 95% CI [0.46, 0.89], p = .008",tremor OR high grip,typed in abstract; inline in Results,results-stats; sensitivity CSV,MATCH (post-screen),Per SD of the UNSCREENED raw-power distribution (z computed before filtering).
 P08,Abstract (Results),tremor × difficulty p = .005,interaction LRT,typed in abstract; inline in Results,results-stats (m_high_tremor_x_diff),MATCH (post-screen); no saved output,Pre-screen version was non-significant per commit b384fc0 text.
@@ -11,10 +11,10 @@ P09,Abstract (Results),"OR = 1.03, p = .452",tracking OR,typed/inline,results-st
 P10,Abstract (Results),p = .244,tremor × grip LRT,typed/inline,results-stats,MATCH,Compares slopes in within-arm z units of raw power; units differ by arm.
 P11,Abstract (Results),ΔAUC ≈ 0.006,ML increment,typed,reports/ml_auc_summary.csv (0.8553−0.8498=0.0055),MISMATCH,Results text says 0.005; README says ~0.5%. No code in repo produces the CSV.
 P12,Abstract (Conclusion),'Sensitivity analyses confirmed robustness',claim,typed,Supp Table 4,MISLEADING,"No-screen row is null (OR 0.96, p = .282)."
-P13,2.1,Seventy recruited,enrolment,typed,"Sun et al. (2026), Participants",MATCHES PARENT,Parent: 70 recruited → 68 with ≥1 task; 66 per task; 64 both. Dissertation analysis: 69/67.
+P13,2.1,Seventy recruited,enrolment,typed,"Sun et al. (2026), Participants",MATCHES PARENT,Parent: 70 recruited → 68 with ≥1 task; 66 per task; 64 both. Dissertation analysis: 69/67. v5 data: v3 has 67 participants; analysis table 65; with band power 64.
 P14,2.1,34 participants; f = 0.25; r = .5; 80% power,G*Power,typed,none,IRRELEVANT,Copied from Sun et al. (2026); written for an RM-ANOVA. Remove.
-P15,2.1,two removed → 66,post-exclusion N,typed,arithmetic,ERROR,70 − 2 = 68 (Sun et al.: 68 with ≥ 1 task). '66' is Sun et al.'s per-task n.
-P16,2.1,65 participants,final N,inline txt_n_subjects = unique(subject_id) of analysis_trial_table,sample-counts chunk,INCONSISTENT,"Includes BAP196 (negative MVC, no features). Results use 64. Sun et al.: 64 completed both tasks, so '65 … who completed both' is wrong."
+P15,2.1,two removed → 66,post-exclusion N,typed,arithmetic,ERROR,70 − 2 = 68 (Sun et al.: 68 with ≥ 1 task). '66' is Sun et al.'s per-task n. v5 data: v3 has 67 participants; analysis table 65; with band power 64.
+P16,2.1,65 participants,final N,inline txt_n_subjects = unique(subject_id) of analysis_trial_table,sample-counts chunk,INCONSISTENT,"Includes BAP196 (negative MVC, no features). Results use 64. Sun et al.: 64 completed both tasks, so '65 … who completed both' is wrong. v5 data: v3 has 67 participants; analysis table 65; with band power 64."
 P17,2.1,SD 6.4; 50% female,demographics,hard-coded,Sun et al. (2026) Table 1,INHERITED,33/66 female per task; not the grip sample.
 P18,2.1,"13,759 analysis-ready trials",trial N,inline nrow(analysis_trial_table),sample-counts chunk,INCONSISTENT,"Modelled trials = 6,888 + 6,657 = 13,545; difference 214 = 37 screened + 177 with NA response/features (derived, to confirm)."
 P19,2.1,"three 5-s squeezes, ~30 s rest; 60 practice trials; 5 blocks × 30",procedure,typed,"Sun et al. (2026), Procedure",MATCHES PARENT,
@@ -22,7 +22,7 @@ P20,2.2,1.5–4.5 s jitter; 3 s gauge; 0.25 s blank; 0.5 s fixation; 0.5 s ISI; 
 P21,2.2,"8, 16, 32, 64 Hz; 0.06–0.48 contrast; 1000 Hz; contrast 0.2; 1.5 cpd; 4°",stimuli,typed,task code (partly),PARTIAL,"Contrast offsets are CONTRAST, yet code treats vis stim_offset as seconds (probe_onset_s)."
 P22,2.2,PTB 3.0.18; MATLAB R2022b; PROPixx 480 Hz 1920×1080,apparatus,typed,"Sun et al. (2026), Task/Equipment",MATCHES PARENT,
 P23,2.2,viewing distance 12 cm,apparatus,typed,task code v_dist = 31.5 (cm),MATCHES PARENT,Sun et al. also report 12 cm; task-code v_dist = 31.5 only sizes the fixation dot. Confirm with the setup builder.
-P24,2.2,100 Hz,force sampling,typed,HandgripDisplayCurrentDesign_windows9.m L90-163: one joystick read per video frame,PARTIAL,"'100 Hz' is the display refresh; samples are frame-locked; ~70-ms gaps between segments; effective value-update rate still unknown. Three devices accepted by the task code (S/N 4115258, 4113735, 4115263); S/N logged per run."
+P24,2.2,100 Hz,force sampling,typed,HandgripDisplayCurrentDesign_windows9.m L90-163: one joystick read per video frame,FAILS FOR TREMOR,"'100 Hz' is the display refresh; samples are frame-locked; ~70-ms gaps between segments; effective value-update rate still unknown. Three devices accepted by the task code (S/N 4115258, 4113735, 4115263); S/N logged per run. v5: 64-AU steps; value repeats on a median 78% (high) / 90% (low) of frames."
 P25,2.3,epoch = cue onset to 1 s after probe onset,epoch,typed,"code: gauge segment only, ~2.94 s; first 2.56 s used by Welch",WRONG,Critical C1.
 P26,2.3,"Hann, 50% overlap, ~0.5 Hz resolution",Welch,typed,"scipy defaults; nperseg = min(n,256)",PARTIAL,Resolution 0.39 Hz; only ONE segment per trial; 38 trailing samples discarded.
 P27,2.3,PSD log-transformed; average log-power,feature scale,typed,code integrates RAW power (trapezoid) and z-scores raw power,WRONG,Critical C3.
@@ -41,7 +41,7 @@ P39,3.1,56% of participants; 1.3 pp; SD 6.0,load cost,inline from reports/subjec
 P40,3.1,'Δ2–Δ3',figure reference,typed,Fig 2,UNDEFINED NOTATION,
 P41,3.2,"χ²(2) = 7.34, p = 0.025",LRT,inline,results-stats,MATCH; FORMAT,APA: p = .025 (fmt_p prints leading zero).
 P42,3.2,"OR = 0.64 (0.46, 0.89); 1.03 (0.95, 1.13)",Table 1 rows,inline,results-stats; R/manuscript_glmer_table.R,MATCH; FORMAT,APA: brackets for CIs.
-P43,3.2,23 trials from four participants,screen,inline 23; typed 4,Supp text `r 4` (hard-coded inline),PARTIAL,"BAP139, BAP166, BAP171, BAP176: 3 of 4 are special-source data (OutsideScanner allowlist; re-download)."
+P43,3.2,23 trials from four participants,screen,inline 23; typed 4,Supp text `r 4` (hard-coded inline),PARTIAL,"BAP139, BAP166, BAP171, BAP176: 3 of 4 are special-source data (OutsideScanner allowlist; re-download). v5: the removed participants are explained by practice files (BAP166/171), spliced restart files (BAP176), and quantization at very low MVC (BAP139); not recording artifacts."
 P44,3.2,"±3.0, ±4.0 SD, winsorization 'consistently significant'",sensitivity,typed,reports/sensitivity_outlier_screen.csv (no generating code),UNTRACEABLE,
 P45,3.2,"high OR = 0.90 (0.83, 0.98), p = 0.010; low OR = 0.94 (0.89, 1.00), p = 0.070",stratified ORs,inline,results-stats (z re-scaled AFTER screen),MATCH; UNITS DIFFER,Figure 4 forest plot shows ≈0.65 and ≈0.56 — figure and text disagree.
 P46,3.2,"χ²(1) = 1.36, p = 0.244",tremor × grip,inline,results-stats,MATCH,
@@ -53,10 +53,11 @@ P51,Discussion,"37 (23 high, 14 low); < 0.4%; OR 0.64, p = .008; p = .005",recap
 P52,Supp §1,epoch cue → probe + 1 s; log-transformed,methods,typed,code,WRONG,"Same as P25, P27."
 P53,Supp Table 1,AUC table,ML,CSV,ml_auc_summary.csv,UNTRACEABLE,
 P54,Supp Table 2,"18,099; 478; 17,621; 128; 3,678; 14,430; 671; 13,759",attrition funnel,grip_attrition_funnel.csv (gitignored),01_ingest.qmd,PARTIAL,Stages not additive; 'feature extraction loss' also counts grip trials whose behavioral trial was removed by v3 cleaning (inner join).
-P55,Supp §5,"BAP139, BAP166, BAP171, BAP176; aud 12 / vis 11",outlier origin,"typed (`r 23`, `r 4` are literals)",none,HARD-CODED,
+P55,Supp §5,"BAP139, BAP166, BAP171, BAP176; aud 12 / vis 11",outlier origin,"typed (`r 23`, `r 4` are literals)",none,HARD-CODED," v5: the removed participants are explained by practice files (BAP166/171), spliced restart files (BAP176), and quantization at very low MVC (BAP139); not recording artifacts."
 P56,Supp Fig S5,'within ±20%',compliance,typed,03_hero_visuals,UNVERIFIED,
 P57,Supp Fig S8/S2,probe onset marker,timing,code uses stim_offset (contrast) as seconds,01_ingest.qmd L311-333,WRONG,Probe is never inside the analysed epoch.
 P58,2.2 (absent),—,grip hand,not reported,"Sun et al. (2026), Task: left hand",MISSING,"Participants were right-handed, so the grip was non-dominant. Add to Methods."
 P59,2.3 Stratification; Intro ¶16; 02 notebook,'precision noise near zero'; low-grip actual/target ≈ 1.94,low-grip interpretation,typed,HandgripDisplayCurrentDesign_windows9.m L120-127: green band 5-15% MVC,REFUTED,Mid-band = 2x the 5% line; participants followed the feedback.
 P60,2.3 Epoch extraction,'Reaction time was locked to probe onset',RT reference,typed,task code L689; WaitForEvent_Jerry L53,LIKELY WRONG,RT is measured from response-screen onset (250 ms after probe offset). Check whether v3 re-referenced it.
 P61,2.2 (absent),—,dynamometer identity,not reported,"task code L24–66, L452",MISSING,"Report the devices (S/N, MR-compatible vs not) and the runs per device."
+P62,2.1,'MVC was re-measured at the start of Session 2 … used … for both scanning sessions',MVC procedure,typed (from Sun et al.),_logP.txt headers (R9),CONTRADICTED FOR 16,16 of 69 participants have different MVC values across in-scanner runs.

@@ -98,14 +98,21 @@ def main() -> None:
         if not df.empty:
             trials.append(df)
     dev = pd.DataFrame(metas)
-    dev["device_class"] = dev.get("dyn_sn", pd.Series(dtype=str)).map(KNOWN_SN).fillna("not recorded / unknown")
+    # Older logs have no S/N field (NaN) or an empty one (""); treat both as "not recorded".
+    dev["dyn_sn"] = dev.get("dyn_sn", pd.Series(index=dev.index, dtype=object)).fillna("").astype(str).str.strip()
+    dev.loc[dev["dyn_sn"] == "", "dyn_sn"] = "not recorded"
+    dev["device_class"] = dev["dyn_sn"].map(KNOWN_SN).fillna("not recorded / unknown")
+    dev["is_task"] = dev.get("task", pd.Series(index=dev.index, dtype=object)).astype(str).str.contains("oddball", case=False)
     dev.to_csv(OUT / "device_by_run.csv", index=False)
     lines += ["## Runs per device serial number and MR flag",
               dev.groupby(["dyn_sn", "mr_compatible", "device_class", "folder"], dropna=False).size().to_string(), "",
               "## Participants per device serial number",
               dev.groupby("dyn_sn", dropna=False)["subject_id"].nunique().to_string(), "",
-              "## Participants who used more than one device",
-              (dev.groupby("subject_id")["dyn_sn"].nunique().loc[lambda s: s > 1].to_string() or "none"), "",
+              "## In-scanner task runs only: runs per S/N",
+              dev[(dev["folder"] == "InsideScanner") & dev["is_task"]].groupby("dyn_sn").size().to_string(), "",
+              "## Participants with more than one RECORDED S/N (in-scanner task runs)",
+              (dev[(dev["folder"] == "InsideScanner") & dev["is_task"] & (dev["dyn_sn"] != "not recorded")]
+               .groupby("subject_id")["dyn_sn"].nunique().loc[lambda s: s > 1].to_string() or "none"), "",
               "## Grip baseline (raw units) by device", dev.groupby("dyn_sn", dropna=False)["grip_baseline"].describe().to_string(), ""]
 
     if trials:
