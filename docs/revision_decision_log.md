@@ -46,4 +46,16 @@ Status key:
 | C7 | Practice files (BAP166/171) and duplicate restart files (BAP166/171/176) enter the pipeline | Critical | audit §C7, R6 | Remove the allowlist; key by source file and col4; one-file-per-run rule; assert one gauge segment per trial | — | DECIDED | — |
 | R9-MVC | 16 of 69 participants have more than one MVC across in-scanner runs, against "Session 2 MVC used for both sessions" | Major | audit R9 | Check v3 `mvc`; correct the text or the data | — | PENDING | — |
 | R10 | Wrong DOIs (plummer2011, chainani2016, virtanen2020scipy), 3 DOIs not found, chong2024 article number | Minor | audit R10 | Fix in Phase 4 from publisher pages | — | DECIDED | — |
-| G1b | What this paper is, now that the tremor construct is gone | — | audit Gate 1b | (A) Grip-state paper (held force, ramp timing, slow variability, post-feedback drift → P("different")) with a measurement section | (B) Methods/negative report; (C) fold into the psychometric/pupil chapter | PENDING (Mohammad, Aaron, Ilana) | — |
+| G1b | What this paper is, now that the tremor construct is gone | — | audit Gate 1b; chat 2026-11-28 | **One story: grip vigor.** Does time-to-target on high-grip trials predict P("different"), and through bias or sensitivity? Measurement limits go in Methods and the Supplement. (B) and (C) rejected by the author. | — | DECIDED (Mohammad, 2026-11-28; Aaron/Ilana to confirm) | `docs/analysis_plan_v2.md` |
+| G1c | Preregistration | — | chat 2026-11-28 | Not preregistered (author's decision). Safeguards instead: analysis plan committed before any outcome model; cross-task replication; deviations logged here. | OSF preregistration | DECIDED | `docs/analysis_plan_v2.md` |
+| G1d | Grip-strength validity check | — | Ghaffari et al. (2025) | Locate Vernier MVIC (outside scanner) via `phase2_vernier_inventory.py`; fall back to log MVC with the nonlinearity caveat | — | PENDING (inventory) | `scripts/diagnostics/phase2_vernier_inventory.py` |
+
+## Gate 2 (opened 2026-11-28)
+
+| ID | Decision | Recommended | Status |
+|---|---|---|---|
+| P2-1 | Question, predictions, decision rules (plan §1, §3, §7) | As drafted | PENDING (Mohammad) |
+| P2-2 | SESOI | 0.05 probit units per SD (≈ 2 pp) | PENDING |
+| P2-3 | Primary threshold | T90 | PENDING |
+| P2-4 | Covariates incl. `prev_correct` | As drafted | PENDING |
+| P2-5 | Order of work | Build and validity checks first, then models, then results memo | PENDING |
