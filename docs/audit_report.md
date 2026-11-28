@@ -1,16 +1,17 @@
 # Phase 1 audit: "Can Grip-Force Dynamics Track Perceptual Strain?"
 
 **Status:** Phase 1 is complete. This is Gate 1. No analysis code or output has been changed.
-**Version:** v3 (2026-11-28).
+**Version:** v4 (2026-11-28).
 - v2 folded in the author's Gate 1 answers and the parent-study preprint (Sun, Dastgheib, et al., 2026).
 - v3 adds the device-polling function `HandgripDisplayCurrentDesign_windows9.m`, which the author supplied. It revises the C1 recommendation and the C3 normalization recommendation.
+- v4 adds the full task-code folder (`lc-aging/aim-1/task-code`). The supplied `cogdisc_task_v11c_1_eyetrack_AS.m` and `HandgripDisplayCurrentDesign_windows9.m` are byte-identical to the copies audited earlier. The folder adds D7–D10: **more than one dynamometer was in use**, and its serial number is logged per run.
 
 The full list of changes is at the end of this file.
 **Audited:** `mohdasti/dynamometer-analysis` at `441c609` (2026-06-27). Also audited:
 - the manuscript PDF and supplement PDF (rendered 2026-06-26/27);
 - the task code `cogdisc_task_v11c_1_eyetrack_AS.m`, which is in `mohdasti/modeling-pupil-DDM/02_pupillometry_analysis/`;
 - the parent-study preprint: Sun, Dastgheib, Hu, Bennett, Zhang, Maniscalco, Peters, and Seitz (2026), *Effects of Handgrip Effort on Perceptual Judgments and Metacognitive Performance in Older Adults* (Word-generated PDF dated 2026-10-19; no DOI on the PDF).
-**Companion files:** `docs/number_provenance.csv` (59 entries) and `docs/diagnostics/diag_A1-A4_simulation.png` with its CSVs. Also `scripts/diagnostics/phase1_epoch_diagnostics.py`, a read-only diagnostic that runs on the real data.
+**Companion files:** `docs/number_provenance.csv` (61 entries) and `docs/diagnostics/diag_A1-A4_simulation.png` with its CSVs. Also `scripts/diagnostics/phase1_epoch_diagnostics.py`, a read-only diagnostic that runs on the real data.
 
 ## How this audit was done, and its limit
 
@@ -81,6 +82,31 @@ The defensible outcome may be a careful null, or a small, bias-type association 
 **D5. The run baseline.** One baseline per run comes from the median of dummy reads at run start (task code L425), checked against 40,000–66,000 raw units. Slow sensor drift within a run would appear as a force offset over trials. This is one more reason to include trial number as a covariate (M20).
 
 **D6. Feedback smoothing.** The gauge displays the mean of the last three samples (L100). The visual feedback loop therefore has a lag of about 2–3 frames, which shapes the 0.5–3 Hz corrective dynamics during the gauge. Worth one sentence in the Methods.
+
+**D7 (v4). More than one dynamometer was used, and each run logs which one.**
+- The task code's header comment says the S/N "needs to be recorded bc we have multiple devices" (L2–3).
+- The setup dialog requires an "MR compatible DYN?" flag and a "DYN S/N" (L24, L45–46). It refuses to run unless they match one of three serial numbers (L48):
+  - MR-compatible: **4115258** or **4113735**;
+  - non-MR: **4115263**.
+- The accepted grip-baseline range also differs: 40,000–60,000 raw units for the MR-compatible unit (commented "FORP", i.e. the fiber-optic interface) and 40,000–66,000 for the non-MR unit (L60–66).
+- Every run's `_logP.txt` header records MVC, the MR flag, the S/N, and the grip baseline (L452). The workspace, including `dyn_sn`, is also saved to `<baseName>.mat` (L822).
+- **This revises the Gate 1 answer** ("same device for all participants"). At least two MR-compatible units were in use in the scanner, and a separate non-MR unit exists. The out-of-scanner files for BAP166 and BAP171 may well come from the non-MR unit.
+- Device is now the leading explanation for the "artifact" participants (C4). It is also a candidate source of between-run differences in scale, update rate, and quantization (C2, C3).
+- The new read-only script `phase1_device_log_check.py` reads every `_logP.txt` and tabulates device by run. It cross-tabulates outliers, update rate, and tremor power by device.
+
+**D8 (v4). The response question was "Different?" (Y/N).**
+- The first response screen shows the word "Different?" with a red **Y** button and a green **N** button (L674–679). Correct = red when the probe differed, green when it was identical (L704–711).
+- The paper describes a "same/different judgment". The literal question was a yes/no detection prompt, which is relevant to response bias (C5). Describe it exactly in the Methods.
+
+**D9 (v4). The trial design and the jitter are TR-locked.**
+- Each 30-trial run has 6 identical trials (3 low, 3 high grip) and 24 offset trials. Each of the four offset levels appears 3 times at low and 3 times at high grip (L260–271; the `AVDT_OA_mixtr_explanation.mlx` notes confirm the matrix columns). Identical trials are therefore 20% of trials, balanced across grip.
+- The pre-trial wait is set in whole TRs (1.75 s). Column 2 of `mixtr` adds 0, 0, 1, 1, or 2 TRs before each trial, and trials are realigned to the TR grid (L462–474, L785–794).
+- The manuscript's "1.5–4.5 s jittered blank" (inherited from Sun et al.) is an approximation. The actual inter-trial gaps take a few discrete values set by the TR grid. The log's `TrialST` column gives the exact values; `phase1_device_log_check.py` reports them.
+
+**D10 (v4). RT is timed from the response-screen onset.**
+- `WaitForEvent_Jerry` returns `timestamp − starttime`, with `starttime = Resp1StartTimeD` (the response screen; task code L689; WaitForEvent_Jerry L53).
+- This confirms M12: unless `same_diff_resp_secs` in v3 was re-referenced, RT is **not** "locked to probe onset" as the manuscript states. Check the v3 data dictionary.
+- The log's `Trial_RT` column lets the diagnostic check the 200-ms cutoff directly.
 
 **Still unknown:** the device's internal resolution and update rate. The axis is read through the Windows joystick interface, and its resolution may be coarser than 16 bits. The diagnostic now reports the smallest nonzero force step in raw units and as a fraction of the target. A coarse step would add quantization noise, which in target-normalized units is about 64 times larger at 5% than at 40%. That alone could produce the low-grip PSD elevation in Figure 3.
 
@@ -213,7 +239,7 @@ Whether the 8–12 Hz band is usable now turns on two numbers the diagnostic rep
 - **Who was removed.** Supp §5 lists BAP139, BAP166, BAP171, and BAP176.
   - BAP166 and BAP171 are the only participants whose oddball files come from `OutsideScanner` (`OUTSIDE_SCANNER_SUBJECTS`, `gripforce_io.py` L32).
   - BAP139 is one of the re-downloaded files (commit `60fc62e`).
-  - That points to a data-source or signal-path difference (scale, units, update rate), not "scattered recording artifacts". The author reports the same device for everyone, so the recording environment is the main remaining suspect.
+  - That points to a data-source or device difference (scale, units, update rate), not "scattered recording artifacts". **v4:** the task code shows three accepted dynamometers (D7), and each run's log records which one was used. Tabulate the outliers by device S/N before writing any artifact rule.
   - Supp Fig S2, the "representative" probe-locked trace, is BAP171.
 - **The sensitivity table** (Supp Table 4; `reports/sensitivity_outlier_screen.csv`) is not independent evidence. The ±3.0, ±3.5, and ±4.0 rules remove 26, 23, and 20 trials: essentially the same handful. Winsorizing at ±3.5 caps those same trials.
 - The Supp §5 sentence "significant across all four screening approaches, including no-removal (winsorization)" is false. The no-screen row is the null result.
@@ -239,6 +265,7 @@ Whether the 8–12 Hz band is usable now turns on two numbers the diagnostic rep
 - A predictor that pushes responses toward "same" raises accuracy on catch trials and lowers it on signal trials. That produces a significant tremor × difficulty interaction on accuracy with no change in discrimination.
 
 **Recommended.**
+- Describe the response exactly: a "Different?" yes/no prompt (D8).
 - Model `resp_is_diff` (the column already exists; Figure 2 uses it).
 - Predictors: modality, offset level as a categorical variable within modality, the within-participant tremor deviation, and its interaction with signal (catch vs. offset > 0).
 - The tremor main effect then indexes criterion; the tremor × signal-level terms index sensitivity.
@@ -541,7 +568,7 @@ The paper needs one flow diagram. It should start from Sun et al.'s 70 → 68 an
 | G2 | Preprint | Update `manuscript-biorxiv.qmd` together with `manuscript.qmd`. Whether to post the preprint first or submit directly is decided later. | Every Phase 4 change goes into both files through `_manuscript-content.qmd`. The bioRxiv YAML abstract is kept in sync by hand and checked in Phase 5. |
 | G3 | Authors | Mohammad Dastgheib (first), Aaron R. Seitz, Ilana J. Bennett. Others may be added, pending Aaron and Ilana. | Author block and CRediT go in at Phase 4. Note: in Sun et al. (2026) the CRediT statement credits other people for data curation (Andrew Y. Sun), investigation (Weiwei Zhang, Megan A. K. Peters), and funding acquisition (Xiaoping Hu, Weiwei Zhang, Megan A. K. Peters). Aaron and Ilana should decide whether they meet authorship criteria for this paper or go in the Acknowledgments. Leave a placeholder until they decide. |
 | G4 | Options for the critical issues | Not decided. | **Working defaults:** the recommended option for each of C1–C6 (table below). These defaults are written into `docs/analysis_plan_v2.md` (Phase 2). They become decisions only when Mohammad approves that plan at Gate 2. Nothing is refit before then. |
-| G5 | Device | Same device for all participants, as far as the author knows. Sun et al.: Current Designs "Grip Force", 100 Hz sampling. | Logging rate confirmed. The effective update rate is still open (C2). The out-of-scanner participants now point to the signal path rather than the hardware (C4). |
+| G5 | Device | Same device for all participants, as far as the author knows. Sun et al.: Current Designs "Grip Force", 100 Hz sampling. | **Revised in v4:** the task code accepts three serial numbers (two MR-compatible, one non-MR) and logs the one used for each run (D7). Device by run is now tabulated by `phase1_device_log_check.py`. |
 
 ### Working defaults for the critical issues (to be approved at Gate 2)
 
@@ -589,8 +616,10 @@ Sources for this table:
 1. ~~The source of `HandgripDisplayCurrentDesign_windows9.m`~~. Received; see D1–D6.
 2. ~~The PsyArXiv DOI for Sun et al. (2026)~~. Received: https://doi.org/10.31234/osf.io/wjerv_v1. It resolves to OSF record `wjerv_v1`. The record page is script-rendered, so I could not machine-check its title; confirm that the title matches when updating `references.bib`.
 3. If available: the Current Designs interface model and its stated output resolution and update rate. This would settle D1 and the quantization question without waiting for the diagnostic.
-4. The results of Cursor Prompt 2 (the diagnostics zip), which close C2, M2, M10, and the DOI check.
-5. Approval or edits of the working defaults, at Gate 2.
+4. **(v4) Where the per-run task logs are stored:** `<baseName>_logP.txt` and `<baseName>.mat`. The task code writes them next to each `_gripforce.csv`. If they are in the `BAP data` folders, Prompt 2 finds them automatically. If they are somewhere else, add that folder to the search or copy them in. They are the only record of which dynamometer (S/N) each run used (D7).
+5. **(v4, optional)** `run3_getmvcnpractice_v5c.m` from the same task-code folder, to verify the MVC procedure ("mean of three 5-s squeezes") and the MVC units against the v3 `mvc` column.
+6. The results of Cursor Prompt 2 (the diagnostics zip), which close C2, M2, M10, D7, and the DOI check.
+7. Approval or edits of the working defaults, at Gate 2.
 
 ---
 
@@ -622,3 +651,13 @@ Sources for this table:
 - **M15:** the low-grip "precision noise" and "overshoot" claims are refuted by the green-band design.
 - **M14:** DOI recorded.
 - **Diagnostic script:** now reports sampling irregularity, segment gaps, quantization step, zero clipping, green-band use, feedback vs. no-feedback CV and drift, and feedback-window features (target- and CV-normalized).
+
+## Changes in v4 (same day)
+
+- Received the task-code folder; confirmed the audited task code is identical.
+- **D7:** multiple dynamometers (S/N 4115258 and 4113735 MR-compatible, 4115263 non-MR), logged per run in `_logP.txt`. This revises the Gate 1 device answer; C4 now points to device.
+- **D8:** the response prompt was "Different?" Y/N; added to C5.
+- **D9:** design of 6 identical + 24 offset trials per run, balanced across grip; TR-locked jitter.
+- **D10:** RT is timed from response-screen onset; confirms M12.
+- New read-only script `scripts/diagnostics/phase1_device_log_check.py`.
+- Added two requests: the location of the `_logP.txt`/`.mat` files, and (optional) the MVC script.

@@ -63,10 +63,49 @@ STEPS
 
 ---
 
+## PROMPT 1b — Add the v4 audit update (run after Prompt 1; Prompt 1 is already done at a1ad7d2)
+
+```text
+TASK: Replace four audit files with their v4 versions and add one new read-only script, then commit. Do not change any other file.
+
+REPOSITORY ROOT: dynamometer-analysis
+SOURCE FOLDER: ~/Downloads/phase1_audit_bundle_v4/   (unzip phase1_audit_bundle_v4.zip there first)
+
+RULES
+- Do NOT edit, reformat, or "improve" any other file.
+- Do NOT run any notebook, quarto render, or analysis script in this prompt.
+- Do NOT push. Do NOT merge.
+- If any step fails, STOP and report the exact error text.
+
+STEPS
+1. Run: git branch --show-current
+   It must print: revision/phase1-audit   Otherwise STOP and report.
+2. Run: git log -1 --format=%h
+   It must print: a1ad7d2   Otherwise STOP and report.
+3. Run: git status --porcelain
+   It must print nothing. Otherwise STOP and report.
+4. Copy (overwrite) these files EXACTLY from the source folder:
+   ~/Downloads/phase1_audit_bundle_v4/docs/audit_report.md            -> docs/audit_report.md
+   ~/Downloads/phase1_audit_bundle_v4/docs/number_provenance.csv      -> docs/number_provenance.csv
+   ~/Downloads/phase1_audit_bundle_v4/docs/revision_decision_log.md   -> docs/revision_decision_log.md
+   ~/Downloads/phase1_audit_bundle_v4/docs/cursor_prompts_phase1.md   -> docs/cursor_prompts_phase1.md
+5. Copy (new file):
+   ~/Downloads/phase1_audit_bundle_v4/scripts/diagnostics/phase1_device_log_check.py -> scripts/diagnostics/phase1_device_log_check.py
+6. Run: git add docs/audit_report.md docs/number_provenance.csv docs/revision_decision_log.md docs/cursor_prompts_phase1.md scripts/diagnostics/phase1_device_log_check.py
+7. Run: git status --porcelain
+   Expected exactly 5 lines: four starting with "M " (the docs files) and one starting with "A " (phase1_device_log_check.py).
+   If anything else appears, STOP and report.
+8. Run:
+   git commit -m "Phase 1 audit v4: task-code evidence (devices, response prompt, RT reference), device-log diagnostic" -m "Read-only. No analysis code, notebook, manuscript, or output changed."
+9. Run: git show --stat HEAD   and report the output (5 files).
+```
+
+---
+
 ## PROMPT 2 — Run the read-only diagnostics on the real data
 
 ```text
-TASK: Run three read-only diagnostic scripts and collect their outputs. Do not modify any file in the repository.
+TASK: Run four read-only diagnostic scripts and collect their outputs. Do not modify any file in the repository.
 
 REPOSITORY ROOT: dynamometer-analysis (branch revision/phase1-audit).
 PRECONDITION: config/paths.local.yaml exists and points to the real data folders
@@ -88,7 +127,10 @@ STEPS
    This can take several minutes. Wait for "Wrote outputs to".
 5. Run: python3 scripts/diagnostics/phase1_count_flow.py
 6. Run: python3 scripts/diagnostics/phase1_doi_check.py
-   (Needs internet. If it fails with a network error, report it and continue to step 7.)
+   (Needs internet. If it fails with a network error, report it and continue.)
+6b. Run: python3 scripts/diagnostics/phase1_device_log_check.py
+   (Must run AFTER step 4, because it reads step 4's outputs.)
+   If it prints "NO *_logP.txt files found", do NOT search the disk yourself; report that line and continue.
 7. Run: ls -la reports/diagnostics/phase1/
 8. Create a zip for upload:
    cd reports/diagnostics && zip -r ~/Desktop/phase1_diagnostics_results.zip phase1 && cd ../..
@@ -96,10 +138,11 @@ STEPS
    a. the full contents of reports/diagnostics/phase1/SUMMARY.md
    b. the full contents of reports/diagnostics/phase1/flow_counts.md
    c. the status counts printed by phase1_doi_check.py
-   d. the output of step 7
+   d. the full contents of reports/diagnostics/phase1/device_and_timing.md
+   e. the output of step 7
 ```
 
-After this prompt, upload `~/Desktop/phase1_diagnostics_results.zip` here. It holds participant-level rows (pseudonymous BAP IDs), so share it only here and keep it out of the public repo. I'll update the audit's OPEN items (C2, M2, M10, M11, and item 44) from it.
+After this prompt, upload `~/Desktop/phase1_diagnostics_results.zip` here. It holds participant-level rows (pseudonymous BAP IDs), so share it only here and keep it out of the public repo. I'll update the audit's OPEN items (C2, M2, M10, M11, D7, and item 44) from it.
 
 ---
 

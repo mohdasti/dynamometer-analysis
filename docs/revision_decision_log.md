@@ -15,7 +15,7 @@ Status key:
 | G1 | Target journal | — | audit "Candidate journals" | Choose after Phase 3. Lead candidates: *CR:PI* (scenarios A/B), *eNeuro* Negative Results (null). Frontiers excluded unless nothing else fits. | *Psychology and Aging*, *ANC*, *Exp Brain Res*, *RSOS* | DECIDED (defer choice) | — |
 | G2 | Preprint | — | — | Keep `manuscript-biorxiv.qmd` in sync with `manuscript.qmd` throughout. Preprint-first vs. direct submission decided later. | — | DECIDED | — |
 | G3 | Authorship | — | Sun et al. CRediT | Dastgheib (first), Seitz, Bennett. Further authors pending Seitz and Bennett. | — | DECIDED (placeholder for additions) | — |
-| G5 | Device | — | Author; Sun et al. Equipment | Same Current Designs "Grip Force" device for all; 100 Hz logging | — | DECIDED (fact recorded) | — |
+| G5 | Device | — | Author; Sun et al.; task code L2–3, L48 | **Revised v4:** three accepted devices (MR-compatible 4115258 and 4113735; non-MR 4115263), logged per run; tabulate before the artifact rule | — | PENDING (needs logs) | — |
 | C1 | Epoch is the pre-stimulus gauge segment | Critical | audit §C1, D2–D3 | (v3) Spectral feedback hold, 1.00 s to gauge end; time-domain no-feedback hold, 3.0–4.35 s; trials rebuilt from col4. The single 1.00–4.35 s spectral window is withdrawn (gaps). | Published epoch as robustness only | WORKING DEFAULT | — |
 | C2 | Ramp dominates; 8–12 Hz validity (update rate) | Critical | audit §C2; `docs/diagnostics/` | Decide after the update-rate diagnostic | Rename band; force-variability index | PENDING (needs diagnostic) | — |
 | C3 | Raw power z-scored; MVC and green-band level in normalization | Critical | audit §C3, D3 | (v3) Normalize by held force (CV spectrum); log; within/between split; robust z; held force % MVC as a covariate | Target-normalized; absolute units plus log MVC | WORKING DEFAULT | — |
@@ -39,3 +39,7 @@ Status key:
 | D3 | Low-grip "precision noise" / "overshoot" claims refuted by the green-band feedback design | Major | audit D3 | Delete the claims; describe the gauge bands in the Methods | — | DECIDED | — |
 | D1–D2 | Frame-locked sampling; ~70-ms gaps between segments | Major | audit D1–D2 | Describe as "sampled once per video frame (~100 Hz)"; no spectra across segment gaps | — | DECIDED | — |
 | D4 | Floor clipping at zero | Minor | audit D4 | Report the share of zero samples; exclude windows touching the floor | — | PENDING (needs diagnostic) | — |
+| D7 | Multiple dynamometers; S/N per run in `_logP.txt` | Major (feeds C2–C4) | audit D7 | Tabulate device by run; add device as a covariate/stratum; device-aware artifact rule | — | PENDING (needs logs) | — |
+| D8 | Response prompt was "Different?" Y/N | Minor (feeds C5) | audit D8 | Describe exactly in the Methods | — | DECIDED | — |
+| D9 | 6 identical + 24 offset trials per run; TR-locked jitter | Minor | audit D9 | Describe design and jitter from the code and logs | — | DECIDED | — |
+| D10 | RT timed from response-screen onset | Major (feeds M12) | audit D10 | Correct "locked to probe onset" unless v3 re-referenced | — | PENDING (check v3 dictionary) | — |
