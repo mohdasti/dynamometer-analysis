@@ -50,12 +50,29 @@ Status key:
 | G1c | Preregistration | — | chat 2026-11-28 | Not preregistered (author's decision). Safeguards instead: analysis plan committed before any outcome model; cross-task replication; deviations logged here. | OSF preregistration | DECIDED | `docs/analysis_plan_v2.md` |
 | G1d | Grip-strength validity check | — | Ghaffari et al. (2025) | Locate Vernier MVIC (outside scanner) via `phase2_vernier_inventory.py`; fall back to log MVC with the nonlinearity caveat | — | PENDING (inventory) | `scripts/diagnostics/phase2_vernier_inventory.py` |
 
-## Gate 2 (opened 2026-11-28)
+## Gate 2 (opened and approved 2026-11-28)
 
-| ID | Decision | Recommended | Status |
+Approved by Mohammad in chat on 2026-11-28 ("i approve all of the gate 2 decisions"). The plan was committed before any outcome model, at `60846d737343145a52f868166a15c22ffa6399fb` (`docs/analysis_plan_v2.md`).
+
+| ID | Decision | Option taken | Status |
 |---|---|---|---|
-| P2-1 | Question, predictions, decision rules (plan §1, §3, §7) | As drafted | PENDING (Mohammad) |
-| P2-2 | SESOI | 0.05 probit units per SD (≈ 2 pp) | PENDING |
-| P2-3 | Primary threshold | T90 | PENDING |
-| P2-4 | Covariates incl. `prev_correct` | As drafted | PENDING |
-| P2-5 | Order of work | Build and validity checks first, then models, then results memo | PENDING |
+| P2-1 | Question, predictions, decision rules (plan §1, §3, §7) | As drafted | DECIDED |
+| P2-2 | SESOI | 0.05 probit units per SD (≈ 2 pp) | DECIDED |
+| P2-3 | Primary threshold | T90 | DECIDED |
+| P2-4 | Covariates incl. `prev_correct` | As drafted | DECIDED |
+| P2-5 | Order of work | Build and validity checks first, then models, then results memo | DECIDED |
+
+## Phase 3 implementation notes (where the plan was silent or a detail had to be fixed)
+
+None of these changes a hypothesis, estimand, or decision rule. Each is visible in the code named.
+
+| ID | Point | What the code does | Why | Script |
+|---|---|---|---|---|
+| I1 | Location of participant-level outputs | `trials_high.csv`, `file_selection.csv`, `gauge_samples.csv.gz`, `grip_timing.csv` go to `outputs/v2/private/` (gitignored). Aggregates (`flow.csv`, `grip_timing_summary.csv`, `flow_grip.csv`, `validity.json`, `sensitivity_sim.json`) go to `outputs/v2/`. | Plan §12: participant-level files stay out of the public repo. | 01, 02 |
+| I2 | Gauge segment | The first segment of each trial (a reset of the column-2 clock starts a segment) must be the only one with ≥ 200 samples; otherwise the run aborts. | Plan §4 step 4 ("exactly one gauge segment"). | 01 |
+| I3 | v3 behavioral exclusions | v3 is taken as already cleaned (as in the original pipeline). The count of trials with RT < 0.200 s from the response screen is reported in `flow.csv` as a check, not applied. | Plan §4 says "as in Sun et al." without listing them. **Mohammad to confirm.** | 01 |
+| I4 | Missing values for trial 1 | `prev_correct` = 0 with `prev_correct_missing` = 1 (plan); `prev_high` = 0; `log_iti` = participant × task mean. | Plan specifies only the `prev_correct` dummy. | 02 |
+| I5 | Scaling | Vigor = −(log T90 − participant × task mean) / pooled within-person SD per task, recomputed after exclusions (positive = faster). Between part sign-flipped and scaled by its between-person SD. F0, trial_in_run and log ITI z-scored within task; run centred. | Plan §5–6. Scaling the covariates changes no estimand. | `v2_data.R` |
+| I6 | Feedback-hold window | `green_share_fb` uses samples at t ≥ 1.0 s on the VPixx clock. | Needed for robustness check 3 (plan §8). | 02 |
+| I7 | Sensitivity simulation details | Baseline model with random intercepts only; injected random vigor slope SD 0.05 (assumed); simulated fits use `(1 + vigor || subject_id)`; Wald z; effect grid 0–0.30; NSIM = 200. | Plan §7 gives the aim, not the settings. Bootstrap is kept for the primary model. | 04 |
+| I8 | Validity: extra descriptive | Cross-task correlation of participant-mean log T90 (auditory vs visual days) added. No pass/fail thresholds are applied. | Outcome-blind; plan §9 is descriptive. | 03 |

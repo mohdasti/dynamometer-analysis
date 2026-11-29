@@ -38,3 +38,5 @@ reports/figures/
 reports/diagnostics/
 # Quarto/Typst render logs
 manuscript/*.log
+outputs/v2/private/
+outputs/v2/*.csv.gz
