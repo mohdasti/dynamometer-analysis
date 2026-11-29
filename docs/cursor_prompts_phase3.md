@@ -322,3 +322,51 @@ STEP 3. Show me the full contents of:
 
 Stop here. Do not interpret the results.
 ```
+
+---
+
+## Prompt 3j — figures, optimizer check, results memo (commit and push the branch; never main)
+
+```
+You are working in the git repository dynamometer-analysis, at the repo root. Do not edit any file content yourself except by copying. Do not merge. Never push to main.
+
+STEP 1. Run: git log --oneline -1
+  It must show f239f7c. If not, STOP and show me the output.
+
+STEP 2. Run: git status --short
+  The only allowed line is "?? outputs/". Otherwise STOP and show me the output.
+
+STEP 3. Copy from BUNDLE (replace BUNDLE with the real path I give you), overwriting:
+  BUNDLE/scripts/v2/06_figures.R            -> scripts/v2/06_figures.R            (new)
+  BUNDLE/scripts/v2/diag_optimizer_check.R  -> scripts/v2/diag_optimizer_check.R  (new)
+  BUNDLE/docs/results_change_memo.md        -> docs/results_change_memo.md        (new)
+  BUNDLE/docs/cursor_prompts_phase3.md      -> docs/cursor_prompts_phase3.md
+
+STEP 4. Run: head -n 30 outputs/v2/models_console.txt
+  Show me the full output.
+
+STEP 5. Run: Rscript -e 'if (!requireNamespace("optimx", quietly=TRUE)) install.packages("optimx", repos="https://cloud.r-project.org")'
+  Then run: Rscript scripts/v2/diag_optimizer_check.R
+  Show me the full output. (About 5-10 minutes.)
+
+STEP 6. Run: Rscript scripts/v2/06_figures.R
+  Show me the full output. If it stops with an error, show me the error and STOP.
+
+STEP 7. Run: ls outputs/v2 outputs/v2/figures
+  Show me the output.
+
+STEP 8. Commit the scripts, the memo, and the AGGREGATE outputs only. Run exactly:
+  git add scripts/v2/06_figures.R scripts/v2/diag_optimizer_check.R docs/results_change_memo.md docs/cursor_prompts_phase3.md
+  git add outputs/v2/flow.csv outputs/v2/flow_grip.csv outputs/v2/flow_model.csv outputs/v2/grip_timing_summary.csv outputs/v2/validity.json outputs/v2/sensitivity_sim.json outputs/v2/estimates.csv outputs/v2/model_diagnostics.csv outputs/v2/pp_change.csv outputs/v2/tertile_curves.csv outputs/v2/decision.json outputs/v2/figures
+  Then run: git status --short
+  NOTHING under outputs/v2/private/ may be staged. If anything under outputs/v2/private/ appears with A or M, run "git reset" and STOP.
+
+STEP 9. Run exactly:
+  git commit -m "v2: figures, optimizer check, results change memo, aggregate outputs (Gate 3)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01Cwpeoimu8cYFYXvZJ46T3v"
+  git push
+  Show me the output of both, then: git log --oneline -1
+
+Stop here. Do not interpret the results.
+```
+
+After this prompt: attach the four PNG files from outputs/v2/figures/ to the chat, together with Cursor's reply.

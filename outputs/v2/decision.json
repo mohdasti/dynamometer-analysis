@@ -1,0 +1,6 @@
+{
+  "conclusion": "Inconclusive",
+  "sesoi": 0.05,
+  "nboot": 2000,
+  "rule": "plan section 7; Holm within task; both tasks required"
+}

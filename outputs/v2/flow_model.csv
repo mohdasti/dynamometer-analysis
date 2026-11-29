@@ -1,0 +1,7 @@
+step,participants,trials
+high-grip trials with grip timing,59,6662
+reach T90,59,6662
+T90 > 0 (not already at 90% of target at gauge onset),59,6659
+cells with >= 30 usable trials,53,6427
+excluded: RT < 0.200 s from response screen,0,0
+with response and stimulus level,53,6427

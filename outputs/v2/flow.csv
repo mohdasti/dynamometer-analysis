@@ -1,0 +1,9 @@
+step,participants,trials,high,low
+v3 behavioral trials (aud+vis),67.0,18099,9210.0,8889.0
+runs in v3,,631,,
+runs with >1 candidate grip file,,7,,
+runs kept (file selected and log found),,463,,
+"trials matched (in-scanner grip + log, v3-matched)",59.0,13323,6773.0,6550.0
+excluded: RT < 0.200 s from response screen,15.0,204,111.0,93.0
+trials kept after RT exclusion,59.0,13119,6662.0,6457.0
+v3 trials with RT < 0.200 s (includes runs not kept),,242,,

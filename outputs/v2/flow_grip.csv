@@ -1,0 +1,5 @@
+step,participants,trials
+high-grip trials with grip timing,59,6662
+reach T90,59,6662
+T90 > 0 (not already at 90% of target at gauge onset),59,6659
+cells with >= 30 usable trials,53,6427

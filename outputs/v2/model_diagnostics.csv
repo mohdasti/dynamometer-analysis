@@ -1,0 +1,21 @@
+analysis,task,fallback_steps,re_final,singular,n_boot_ok,sd_intercept,sd_vigor_slope,aic
+primary,aud,full:singular/nonconverged > nocorr:singular/nonconverged > int:ok,int,FALSE,2000,0.549481528977499,,2634.27587043428
+primary,vis,full:ok,full,FALSE,2000,0.474126138939369,0.110115501803447,2441.02828359997
+R1a threshold T50,aud,full:ok,full,FALSE,,,,2636.29431739698
+R1a threshold T50,vis,full:ok,full,FALSE,,,,2440.13719702463
+R1b threshold green-band entry,aud,full:singular/nonconverged > nocorr:singular/nonconverged > int:ok,int,FALSE,,,,2618.35950855557
+R1b threshold green-band entry,vis,full:ok,full,FALSE,,,,2371.58881318095
+R2 exclude F0 >= 0.10,aud,full:singular/nonconverged > nocorr:singular/nonconverged > int:ok,int,FALSE,,,,2070.28018848501
+R2 exclude F0 >= 0.10,vis,full:singular/nonconverged > nocorr:singular/nonconverged > int:ok,int,FALSE,,,,1941.34437452051
+R3 exclude out-of-band hold (> 50% of samples),aud,full:ok,full,FALSE,,,,2436.66918535543
+R3 exclude out-of-band hold (> 50% of samples),vis,full:ok,full,FALSE,,,,2262.50734473765
+R4 no covariates,aud,full:singular/nonconverged > nocorr:singular/nonconverged > int:ok,int,FALSE,,,,2630.77319691821
+R4 no covariates,vis,full:ok,full,FALSE,,,,2439.37027612389
+R5 random intercepts only,aud,int:ok,int,FALSE,,,,2634.27587043428
+R5 random intercepts only,vis,int:ok,int,FALSE,,,,2439.49446951898
+R6 logit link (logit units),aud,full:singular/nonconverged > nocorr:singular/nonconverged > int:ok,int,FALSE,,,,2624.16699497884
+R6 logit link (logit units),vis,full:ok,full,FALSE,,,,2428.20487269168
+R8 exclude BAP139,aud,full:ok,full,FALSE,,,,2545.45322869303
+R8 exclude BAP139,vis,full:ok,full,FALSE,,,,2341.08768076724
+R9 >= 40 usable trials per task,aud,full:singular/nonconverged > nocorr:singular/nonconverged > int:ok,int,FALSE,,,,2608.67563350408
+R9 >= 40 usable trials per task,vis,full:ok,full,FALSE,,,,2406.57636466144
