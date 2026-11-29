@@ -46,6 +46,34 @@ This memo is for sign-off, not for the manuscript. No manuscript text is written
 - **Pooled model (R7; robustness, not the decision rule):** Δd′ = 0.055 (95% CI −0.053 to 0.163); Δc = −0.011 (−0.068 to 0.046). This is the tightest estimate available: it excludes criterion effects beyond about ±0.07 per SD.
 - **Exploratory E1 (Supplement only, per plan §10):** faster grip goes with slightly faster decisions on correct trials, in both tasks: −0.026 log RT per SD (95% CI −0.052 to 0.001, *p* = .062; auditory) and −0.019 (−0.042 to 0.004, *p* = .099; visual), about 2% per SD. Neither is significant; same direction in both tasks. It must not be promoted to a main finding.
 
+## 4b. Secondary analyses added after the results (decision log I14, I15)
+
+These were added after the primary results, at the author's request (I14) and as checks (I15). They are labelled secondary in the manuscript and do not change the primary decision.
+
+- **Why they were added.** The task has a single identical (noise) condition, 6 of 30 trials per run, so every level shares one false-alarm rate. Under single-noise signal detection, the conventional c mixes in sensitivity. The cleaner bias index is the criterion location, Δk = −b₀. Sun et al. summarised the same task as psychometric threshold and slope.
+- **S1, criterion location** (`secondary_estimates.csv`; bootstrap, 2,000 draws): Δk = 0.047 (95% CI −0.103 to 0.184; auditory) and −0.024 (−0.190 to 0.123; visual). **Uninformative.** Δk rests only on the false-alarm slope, which comes from about 15 identical high-grip trials per person per task. This is the same precision limit that widens Δd′. S1 reproduces the primary Δd′ and Δc exactly.
+- **S2, psychometric threshold and slope per within-person SD of faster grip** (offset z-scored within task; bootstrap):
+
+  | Task | Δthreshold (offset SD units) | Δslope |
+  |---|---|---|
+  | Auditory | 0.002 (−0.050 to 0.055) | 0.045 (−0.029 to 0.113) |
+  | Visual | −0.043 (−0.084 to 0.001), *p* = .055 | −0.023 (−0.124 to 0.073) |
+
+  S2 is stable across three optimizers (`s2_optimizer_check.csv`). The reported fits raise no warnings, so the warnings 07 printed most likely came from individual bootstrap refits.
+- **S3, grip-level benchmark (positive control)** (`benchmark_estimates.csv`; the same psychometric model with high vs low grip, all trials of the same participants; Wald/MVN intervals). **High grip raises the threshold in both tasks:**
+
+  | Task | Δthreshold | Δslope |
+  |---|---|---|
+  | Auditory | +0.083 (0.007 to 0.156), *p* = .032 | +0.117 (0.021 to 0.214), *p* = .017 |
+  | Visual | +0.069 (0.017 to 0.120), *p* = .009 | −0.005 (−0.138 to 0.131) |
+
+  This reproduces Sun et al.'s threshold effect in this sample and model, so the design can detect a known effect of this size. The auditory slope increase departs from Sun et al.'s report (unchanged slope). The model here has no guess or lapse terms, and the sample is smaller.
+- **What S2 and S3 add together (secondary, worded cautiously).** If trial-to-trial vigor carried the state that makes high grip raise the threshold, faster grips should raise the threshold. They do not:
+  - **Auditory:** the upper 95% bound for a 1-SD faster grip (+0.055) is about two thirds of the whole high-vs-low grip effect (+0.083).
+  - **Visual:** the estimate points the other way (−0.043; upper bound +0.001), against a grip-level effect of +0.069.
+
+  Caveats: the comparison is between a within-person continuous effect and a between-condition effect; S3 uses Wald intervals and S2 bootstrap intervals; all of this was added after the results.
+
 ## 5. Gate 3: decisions for Mohammad
 
 | ID | Decision | Recommendation |
@@ -59,4 +87,4 @@ This memo is for sign-off, not for the manuscript. No manuscript text is written
 
 **Optimizer check (closed 2026-11-28, `diag_optimizer_check.R`):** the primary estimates are identical to four decimals with bobyqa and nlminb in both tasks; Nelder–Mead differs by at most 0.002 (visual Δc −0.049 vs −0.051). The pooled R7 model, the only model fitted without the fallback rule, is singular with two of three optimizers but gives the same estimates (Δd′ 0.055, Δc −0.011). The `max|grad| = 0.0147` warning in the model log does not affect any reported number.
 
-**Figure 3 note for the write-up:** in the auditory task, the fastest-grip third gives fewer "different" responses on identical and level-1 trials (about 8% vs 13% and 12% vs 21% for the slowest third). This is descriptive: the tertiles are not used for inference, the fastest and slowest thirds are about 2.4 within-person SD apart, and the model's Δc for this task (0.026, 95% CI −0.056 to 0.106) does not support a criterion shift. The visual curves overlap. The text must describe it in those terms and not as an effect.
+**Figure 3 note for the write-up:** in the auditory task, the fastest-grip third gives fewer "different" responses on identical and level-1 trials (8.4% vs 13.2% on identical trials and 12.2% vs 20.5% at level 1, fastest vs slowest third; `tertile_curves.csv`). This is descriptive: the tertiles are not used for inference, the fastest and slowest thirds are about 2.4 within-person SD apart, and the model's Δc for this task (0.026, 95% CI −0.056 to 0.106) does not support a criterion shift. The visual curves overlap. The text must describe it in those terms and not as an effect.
