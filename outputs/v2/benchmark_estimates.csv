@@ -1,0 +1,21 @@
+analysis,task,estimand,est,lo95,hi95,p,n_participants,n_trials,random_effects,warnings
+"S3 grip level high vs low (benchmark, secondary)",aud,threshold,0.00446577413093706,-0.153095424383415,0.164714855581161,0.9662,44,6154,int,none
+"S3 grip level high vs low (benchmark, secondary)",aud,slope,1.02678226039883,0.956233707678815,1.09517854234671,0,44,6154,int,none
+"S3 grip level high vs low (benchmark, secondary)",aud,delta_threshold,0.0922272358369943,0.00819409960638913,0.171219153536139,0.0324,44,6154,int,none
+"S3 grip level high vs low (benchmark, secondary)",aud,delta_slope,0.11671013867117,0.0208032195018361,0.213651491434892,0.017,44,6154,int,none
+"S3 grip level high vs low (benchmark, secondary)",aud,delta_threshold_discrete,0.0828140963246123,0.00710661206322811,0.156456039525948,0.0324,44,6154,int,none
+S2 vigor per within-person SD (same model as 07; MVN intervals),aud,threshold,0.124091627870497,-0.044874239585574,0.295171131085342,0.1444,44,3064,int,none
+S2 vigor per within-person SD (same model as 07; MVN intervals),aud,slope,1.15854263693824,1.08322512217463,1.23538321207608,0,44,3064,int,none
+S2 vigor per within-person SD (same model as 07; MVN intervals),aud,delta_threshold,0.0023060947022337,-0.0511119389458634,0.0562990983247627,0.9406,44,3064,int,none
+S2 vigor per within-person SD (same model as 07; MVN intervals),aud,delta_slope,0.0449797855864678,-0.0241920028753796,0.112986745322016,0.2028,44,3064,int,none
+S2 vigor per within-person SD (same model as 07; MVN intervals),aud,delta_threshold_discrete,0.00221990798621809,-0.048973393693754,0.0547716113461611,0.9406,44,3064,int,none
+"S3 grip level high vs low (benchmark, secondary)",vis,threshold,-0.238728500370963,-0.326557312576857,-0.1513313108187,0,49,6843,int,none
+"S3 grip level high vs low (benchmark, secondary)",vis,slope,1.57419857040772,1.47389590737539,1.67374408115129,0,49,6843,int,none
+"S3 grip level high vs low (benchmark, secondary)",vis,delta_threshold,0.0691299451055849,0.0178051786934445,0.11899465053518,0.0086,49,6843,int,none
+"S3 grip level high vs low (benchmark, secondary)",vis,delta_slope,-0.00505207024940091,-0.137891982510334,0.130813979957015,0.9478,49,6843,int,none
+"S3 grip level high vs low (benchmark, secondary)",vis,delta_threshold_discrete,0.0693525179112314,0.0174562516965443,0.120411592684252,0.0086,49,6843,int,none
+S2 vigor per within-person SD (same model as 07; MVN intervals),vis,threshold,-0.118838572224744,-0.227256728657534,-0.0048059408050292,0.0412,49,3363,int,none
+S2 vigor per within-person SD (same model as 07; MVN intervals),vis,slope,1.58454708952535,1.48135052827674,1.68297221870549,0,49,3363,int,none
+S2 vigor per within-person SD (same model as 07; MVN intervals),vis,delta_threshold,-0.042639391646788,-0.0841694678196222,-0.000940612398394623,0.0456,49,3363,int,none
+S2 vigor per within-person SD (same model as 07; MVN intervals),vis,delta_slope,-0.0226994295870906,-0.112666576707494,0.0684978075157062,0.6212,49,3363,int,none
+S2 vigor per within-person SD (same model as 07; MVN intervals),vis,delta_threshold_discrete,-0.0432590998892429,-0.0846261815850857,-0.000971924668085323,0.0456,49,3363,int,none
