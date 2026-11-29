@@ -260,3 +260,65 @@ Stop here.
 ```
 
 Paste the full reply into the chat.
+
+---
+
+# RESUME HERE (from 2026-11-28 evening)
+
+State: branch holds commits up to `ecbf7c3` (not pushed). Build, grip timing and validity checks are finished and reviewed. The sample is final (decision log I11). Next, in order: Prompt 3g (commit the model script and the log, no run) → Prompt 3c (sensitivity simulation, above) → paste its output into the chat → only then Prompt 3h (run the models).
+
+## Prompt 3g — commit 05_models.R and the decision log (do not run anything)
+
+```
+You are working in the git repository dynamometer-analysis, at the repo root. Do not edit any file content yourself except by copying. Do not push. Do not merge. Do not run any R or Python script in this prompt.
+
+STEP 1. Run: git log --oneline -1
+  It must show ecbf7c3. If not, STOP and show me the output.
+
+STEP 2. Run: git status --short
+  The only allowed line is "?? outputs/". Otherwise STOP and show me the output.
+
+STEP 3. Copy from BUNDLE (replace BUNDLE with the real path I give you), overwriting:
+  BUNDLE/scripts/v2/05_models.R          -> scripts/v2/05_models.R   (new)
+  BUNDLE/docs/revision_decision_log.md   -> docs/revision_decision_log.md
+  BUNDLE/docs/cursor_prompts_phase3.md   -> docs/cursor_prompts_phase3.md
+
+STEP 4. Run: git status --short
+  Expected, and nothing else:
+   M docs/cursor_prompts_phase3.md
+   M docs/revision_decision_log.md
+  ?? outputs/
+  ?? scripts/v2/05_models.R
+  If anything else appears, STOP and show me the output.
+
+STEP 5. Run exactly:
+  git add scripts/v2/05_models.R docs/revision_decision_log.md docs/cursor_prompts_phase3.md
+  git commit -m "v2: primary and robustness model script (not yet run); record final sample" -m "Decision log I11, I12. Models run only after the sensitivity simulation is reviewed." -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01Cwpeoimu8cYFYXvZJ46T3v"
+  Then run: git log --oneline -1   and show me the output.
+
+Stop here.
+```
+
+Then run Prompt 3c (above). Paste its output into the chat and wait.
+
+## Prompt 3h — run the models (ONLY after the sensitivity results have been reviewed in the chat)
+
+```
+You are working in the git repository dynamometer-analysis, at the repo root. Do not edit any script. Do not commit. Do not push.
+
+STEP 1. Run: Rscript -e 'cat(parallel::detectCores(), "\n")'   and show me the number.
+
+STEP 2. In a terminal that stays open, run (replace N with that number minus 1, at least 1):
+  NBOOT=2000 NCORES=N Rscript scripts/v2/05_models.R 2>&1 | tee outputs/v2/models_console.txt
+  This can take several hours (2,000 bootstrap refits per task). Do not stop it early.
+
+STEP 3. Show me the full contents of:
+  outputs/v2/decision.json
+  outputs/v2/estimates.csv
+  outputs/v2/model_diagnostics.csv
+  outputs/v2/pp_change.csv
+  outputs/v2/flow_model.csv
+  and the last 80 lines of outputs/v2/models_console.txt
+
+Stop here. Do not interpret the results.
+```
