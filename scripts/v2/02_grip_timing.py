@@ -58,7 +58,10 @@ def main() -> None:
     gt = hi[K + ["mvc_log", "prev_high", "prev_correct", "iti_s"]].merge(pd.DataFrame(rows), on=K, how="left")
     gt["first_trial"] = gt["trial_num"].eq(1).astype(int)
     gt["no_T90"] = gt["T90"].isna().astype(int)
-    gt["log_T90"] = np.log(gt["T90"])
+    # T90 == 0: force was already >= 90% of target at the first gauge sample (squeezing before the cue).
+    # Vigor is not measurable on these trials; they are excluded downstream (decision log I9) and counted here.
+    gt["T90_zero"] = (gt["T90"] <= 0).astype(int)
+    gt["log_T90"] = np.log(gt["T90"].where(gt["T90"] > 0))
     grp = gt.groupby(["subject_id", "task_modality"])["log_T90"]
     gt["log_T90_pmean"] = grp.transform("mean")
     dev = gt["log_T90"] - gt["log_T90_pmean"]
@@ -75,6 +78,7 @@ def main() -> None:
 
     summ = gt.groupby("task_modality").agg(
         trials=("T90", "size"), participants=("subject_id", "nunique"), no_T90=("no_T90", "sum"),
+        T90_zero=("T90_zero", "sum"),
         T90_median=("T90", "median"), T90_q25=("T90", lambda s: s.quantile(.25)), T90_q75=("T90", lambda s: s.quantile(.75)),
         T50_median=("T50", "median"), Tgreen_median=("Tgreen", "median"), Tgreen_missing=("Tgreen", lambda s: s.isna().sum()),
         F0_ge_010=("F0", lambda s: float((s >= 0.10).mean())), green_share_fb_median=("green_share_fb", "median"))

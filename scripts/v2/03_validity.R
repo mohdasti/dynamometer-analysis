@@ -43,7 +43,7 @@ res$cross_task <- list(n = nrow(pm), r = if (nrow(pm) > 3) cor(pm$aud, pm$vis) e
 # 5. Convergent: person-mean T90 vs strength (external Vernier MVIC if supplied, else in-scanner log MVC)
 mv_ext <- file.path(P$priv, "mvic_external.csv")
 strength <- if (file.exists(mv_ext)) {
-  s <- fread(mv_ext); list(src = "external (Vernier)", dt = s[, .(subject_id, strength = mvic)])
+  s <- fread(mv_ext); list(src = "outside-scanner MVC calibration (non-MRI dynamometer; median per participant)", dt = s[, .(subject_id, strength = mvic)])
 } else list(src = "log-header MVC (fallback; in-scanner device, see Ghaffari et al. 2025 on its nonlinearity)",
             dt = g[, .(strength = mean(mvc_log)), by = subject_id])
 cv <- merge(unique(g[, .(subject_id, task_modality, lT90_pm)]), strength$dt, by = "subject_id")

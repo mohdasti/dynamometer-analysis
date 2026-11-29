@@ -116,3 +116,63 @@ Paste the output into the chat. Do not run `05_models.R`: it does not exist yet,
 ## Still open from Phase 2
 
 Prompt 2b (`docs/cursor_prompts_phase2.md`, the Vernier inventory) has not been run. Run it any time; it is independent of 3b and 3c. If it finds Vernier MVIC values, 03_validity.R will use them once they are saved as `outputs/v2/private/mvic_external.csv` (columns `subject_id`, `mvic`). A prompt for that step will follow the inventory.
+
+---
+
+## Prompt 3d — fixes after the first real run (commit, then rerun 02 → 03; no outcome data)
+
+Why: `03_validity.R` stopped because some high-grip trials have T90 = 0 (force already at 90% of target at the first gauge sample), so log(T90) was −∞. These trials are now excluded and counted (decision log I9). The step also adds the outside-scanner strength measure (I10) and a read-only diagnostic for the excluded runs.
+
+```
+You are working in the git repository dynamometer-analysis, at the repo root. Do not edit any file content yourself except by copying. Do not push. Do not merge.
+
+STEP 1. Run: git status --short
+  The only allowed line is "?? outputs/". If anything else appears, STOP and show me the output.
+
+STEP 2. Copy from BUNDLE (replace BUNDLE with the real path I give you), overwriting:
+  BUNDLE/scripts/v2/02_grip_timing.py      -> scripts/v2/02_grip_timing.py
+  BUNDLE/scripts/v2/v2_data.R              -> scripts/v2/v2_data.R
+  BUNDLE/scripts/v2/03_validity.R          -> scripts/v2/03_validity.R
+  BUNDLE/scripts/v2/03a_outside_mvc.py     -> scripts/v2/03a_outside_mvc.py      (new)
+  BUNDLE/scripts/v2/diag_run_coverage.py   -> scripts/v2/diag_run_coverage.py   (new)
+  BUNDLE/docs/revision_decision_log.md     -> docs/revision_decision_log.md
+  BUNDLE/docs/cursor_prompts_phase3.md     -> docs/cursor_prompts_phase3.md
+
+STEP 3. Run: git status --short
+  Expected, and nothing else:
+   M docs/cursor_prompts_phase3.md
+   M docs/revision_decision_log.md
+   M scripts/v2/02_grip_timing.py
+   M scripts/v2/03_validity.R
+   M scripts/v2/v2_data.R
+  ?? outputs/
+  ?? scripts/v2/03a_outside_mvc.py
+  ?? scripts/v2/diag_run_coverage.py
+  If anything else appears, STOP and show me the output.
+
+STEP 4. Run exactly:
+  git add docs/cursor_prompts_phase3.md docs/revision_decision_log.md scripts/v2/02_grip_timing.py scripts/v2/03_validity.R scripts/v2/v2_data.R scripts/v2/03a_outside_mvc.py scripts/v2/diag_run_coverage.py
+  git commit -m "v2: exclude T90 = 0 trials, add outside-scanner MVC and run-coverage diagnostic" -m "Decision log I9, I10, G1d." -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01Cwpeoimu8cYFYXvZJ46T3v"
+  Then run: git log --oneline -1   and show me the output.
+
+STEP 5. Run: python3 scripts/v2/diag_run_coverage.py
+  Show me the FULL output in this chat. It contains participant IDs: show it here only; never write it into any tracked file and never commit it.
+
+STEP 6. Run: python3 scripts/v2/02_grip_timing.py
+  Show me the full output. (01_build_trials.py does not need to be rerun.)
+
+STEP 7. Run: python3 scripts/v2/03a_outside_mvc.py
+  Show me the full output.
+
+STEP 8. Run: Rscript scripts/v2/03_validity.R
+  Show me the full output. If it stops with an error, show me the full error and STOP.
+
+STEP 9. Show me the full contents of outputs/v2/flow_grip.csv and outputs/v2/validity.json.
+
+STEP 10. Run: git status --short
+  The only allowed line is "?? outputs/". Nothing under outputs/v2/private/ may appear.
+
+Do not commit anything after Step 4. Do not push. Do not run 04_sensitivity_sim.R. Stop here.
+```
+
+Paste the full reply into the chat.

@@ -19,6 +19,9 @@ load_grip <- function(min_trials = MIN_TRIALS, paths = v2_paths()) {
   flow <- data.table(step = "high-grip trials with grip timing", participants = uniqueN(g$subject_id), trials = nrow(g))
   g <- g[no_T90 == 0]
   flow <- rbind(flow, data.table(step = "reach T90", participants = uniqueN(g$subject_id), trials = nrow(g)))
+  g <- g[T90 > 0]
+  flow <- rbind(flow, data.table(step = "T90 > 0 (not already at 90% of target at gauge onset)",
+                                 participants = uniqueN(g$subject_id), trials = nrow(g)))
   g[, n_cell := .N, by = .(subject_id, task_modality)]
   g <- g[n_cell >= min_trials]
   flow <- rbind(flow, data.table(step = sprintf("cells with >= %d usable trials", min_trials),
