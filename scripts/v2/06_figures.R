@@ -47,7 +47,7 @@ lab <- data.table(task = TASK, txt = sprintf("Spearman-Brown = %.2f", c(v$aud$sp
                   x = exp(min(sh[["0"]], sh[["1"]])), y = exp(max(sh[["0"]], sh[["1"]])))
 f2b <- ggplot(sh, aes(exp(`0`), exp(`1`))) + geom_abline(linetype = 2, colour = "grey60") + geom_point(colour = OI[1], size = 1.3) +
   geom_text(data = lab, aes(x = x, y = y, label = txt), inherit.aes = FALSE, hjust = 0, vjust = 1, size = 3) +
-  facet_wrap(~task) + scale_x_log10() + scale_y_log10() +
+  facet_wrap(~task) + scale_x_log10(breaks = c(.6, .7, .8, .9, 1, 1.2, 1.4, 1.6)) + scale_y_log10(breaks = c(.6, .7, .8, .9, 1, 1.2, 1.4, 1.6)) +
   labs(x = "Mean T90, even trials (s)", y = "Mean T90, odd trials (s)", title = "B  Split-half reliability (one point per participant)")
 save(f2a + f2b + plot_layout(widths = c(1, 2)), "fig2_T90_measurement", 8, 3.2)
 
@@ -71,7 +71,7 @@ e[, estimand := factor(estimand, levels = c("d_prime", "criterion"), labels = c(
 f4 <- ggplot(e, aes(est, task_lab, shape = task_lab == "Pooled (robustness)")) +
   annotate("rect", xmin = -0.05, xmax = 0.05, ymin = -Inf, ymax = Inf, fill = "grey85") +
   geom_vline(xintercept = 0, colour = "grey40") +
-  geom_errorbarh(aes(xmin = lo95, xmax = hi95), height = .15, colour = OI[1]) +
+  geom_errorbar(aes(xmin = lo95, xmax = hi95), width = .15, orientation = "y", colour = OI[1]) +
   geom_point(size = 2.2, colour = OI[1], fill = "white") + scale_shape_manual(values = c(16, 21), guide = "none") +
   facet_wrap(~estimand, labeller = label_parsed) + scale_y_discrete(limits = rev) +
   labs(x = "Effect per within-person SD of faster grip (probit units; 95% CI)", y = NULL,
