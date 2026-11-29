@@ -226,3 +226,37 @@ Stop here.
 ```
 
 Paste the full reply into the chat.
+
+---
+
+## Prompt 3f — search for the 144 "missing" runs (read-only; no outcome data)
+
+```
+You are working in the git repository dynamometer-analysis, at the repo root. Do not edit any file content yourself except by copying. Do not push. Do not merge. Do not run 04_sensitivity_sim.R.
+
+STEP 1. Run: git log --oneline -1
+  It must show 762edaf. If not, STOP and show me the output.
+
+STEP 2. Run: git status --short
+  The only allowed line is "?? outputs/". Otherwise STOP and show me the output.
+
+STEP 3. Copy from BUNDLE (replace BUNDLE with the real path I give you), overwriting:
+  BUNDLE/scripts/v2/diag_find_missing_runs.py -> scripts/v2/diag_find_missing_runs.py   (new)
+  BUNDLE/docs/revision_decision_log.md        -> docs/revision_decision_log.md
+  BUNDLE/docs/cursor_prompts_phase3.md        -> docs/cursor_prompts_phase3.md
+
+STEP 4. Run exactly:
+  git add scripts/v2/diag_find_missing_runs.py docs/revision_decision_log.md docs/cursor_prompts_phase3.md
+  git commit -m "v2: search for runs without an in-scanner grip file; close D10" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01Cwpeoimu8cYFYXvZJ46T3v"
+  Then run: git log --oneline -1   and show me the output.
+
+STEP 5. Run: python3 scripts/v2/diag_find_missing_runs.py
+  Show me the FULL output in this chat. It contains participant IDs: show it here only; never write it into any tracked file and never commit it.
+
+STEP 6. Run: git status --short
+  The only allowed line is "?? outputs/".
+
+Stop here.
+```
+
+Paste the full reply into the chat.
