@@ -1,0 +1,15 @@
+analysis,task,estimand,est,lo95,hi95,p_boot,n_boot_ok,random_effects,n_participants,n_trials
+"S1 single-noise SDT (secondary, added after results)",aud,d_prime,0.0427108578138919,-0.12385397203473,0.19156702385084,0.581,2000,int,44,3064
+"S1 single-noise SDT (secondary, added after results)",aud,criterion,0.0255048520322258,-0.0528213595309307,0.107960205518044,0.529,2000,int,44,3064
+"S1 single-noise SDT (secondary, added after results)",aud,criterion_location_k,0.0468602809391717,-0.102945640082349,0.183867097337181,0.494,2000,int,44,3064
+"S2 psychometric threshold/slope (secondary, added after results)",aud,threshold,0.124091627870497,-0.0446468380506185,0.29496244751425,0.155,2000,int,44,3064
+"S2 psychometric threshold/slope (secondary, added after results)",aud,slope,1.15854263693824,1.09106802018476,1.25045119854564,0,2000,int,44,3064
+"S2 psychometric threshold/slope (secondary, added after results)",aud,delta_threshold,0.0023060947022337,-0.0501350153451546,0.0554486892199738,0.929,2000,int,44,3064
+"S2 psychometric threshold/slope (secondary, added after results)",aud,delta_slope,0.0449797855864678,-0.0285583319816996,0.112816194055672,0.228,2000,int,44,3064
+"S1 single-noise SDT (secondary, added after results)",vis,d_prime,0.0538412288645401,-0.126305545453943,0.222382273829467,0.607,2000,full,49,3363
+"S1 single-noise SDT (secondary, added after results)",vis,criterion,-0.0510122160209667,-0.151925836846063,0.0406979320856263,0.247,2000,full,49,3363
+"S1 single-noise SDT (secondary, added after results)",vis,criterion_location_k,-0.0240916015886966,-0.190231677330947,0.123040529323841,0.7,2000,full,49,3363
+"S2 psychometric threshold/slope (secondary, added after results)",vis,threshold,-0.118838572224744,-0.226460100151078,-0.0116273336107168,0.024,2000,int,49,3363
+"S2 psychometric threshold/slope (secondary, added after results)",vis,slope,1.58454708952535,1.49429724378535,1.71254177679148,0,2000,int,49,3363
+"S2 psychometric threshold/slope (secondary, added after results)",vis,delta_threshold,-0.042639391646788,-0.0842279629175036,0.000574383415632355,0.055,2000,int,49,3363
+"S2 psychometric threshold/slope (secondary, added after results)",vis,delta_slope,-0.0226994295870906,-0.124476699355961,0.0725205768438913,0.662,2000,int,49,3363

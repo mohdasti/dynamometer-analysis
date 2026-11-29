@@ -40,3 +40,4 @@ reports/diagnostics/
 manuscript/*.log
 outputs/v2/private/
 outputs/v2/*.csv.gz
+outputs/v2/*_console.txt

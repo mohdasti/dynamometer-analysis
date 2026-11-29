@@ -370,3 +370,42 @@ Stop here. Do not interpret the results.
 ```
 
 After this prompt: attach the four PNG files from outputs/v2/figures/ to the chat, together with Cursor's reply.
+
+---
+
+## Prompt 3m — secondary SDT/psychometric analyses (I14) and the Gate 3 decisions
+
+```
+You are working in the git repository dynamometer-analysis, at the repo root. Do not edit any file content yourself except as stated. Do not merge. Never push to main.
+
+STEP 1. Run: git log --oneline -1
+  It must show 12b1afb. If not, STOP and show me the output.
+
+STEP 2. Run: git status --short
+  The only allowed line is "?? outputs/". Otherwise STOP and show me the output.
+
+STEP 3. Copy from BUNDLE (replace BUNDLE with the real path I give you):
+  BUNDLE/scripts/v2/07_secondary_sdt.R     -> scripts/v2/07_secondary_sdt.R   (new)
+  BUNDLE/docs/cursor_prompts_phase3.md     -> docs/cursor_prompts_phase3.md   (overwrite)
+
+STEP 4. Append the full contents of BUNDLE/docs/APPEND_TO_decision_log.md to the END of docs/revision_decision_log.md.
+  The first appended line (the one starting "| I14 |") must come directly after the current last line (the "| I13 |" row), with no blank line between them.
+  Do not change any existing line. Do NOT copy APPEND_TO_decision_log.md itself into the repo.
+  Then run: git diff --stat   It must show only docs/revision_decision_log.md and docs/cursor_prompts_phase3.md as changed.
+
+STEP 5. In a terminal that stays open, run (N = 10):
+  NBOOT=2000 NCORES=10 Rscript scripts/v2/07_secondary_sdt.R 2>&1 | tee outputs/v2/secondary_console.txt
+  It runs four bootstraps (about 1-1.5 hours). Do not stop it early.
+  Show me the last 50 lines of outputs/v2/secondary_console.txt.
+  If it printed "S1 does not reproduce the primary estimates", STOP after showing the output.
+
+STEP 6. Run exactly:
+  git add scripts/v2/07_secondary_sdt.R docs/revision_decision_log.md docs/cursor_prompts_phase3.md outputs/v2/secondary_estimates.csv
+  git status --short
+  Nothing under outputs/v2/private/ may be staged. If it is, run "git reset" and STOP.
+  git commit -m "v2: secondary single-noise SDT and psychometric analyses (I14); Gate 3 decisions" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01Cwpeoimu8cYFYXvZJ46T3v"
+  git push
+  Show me the output, then: git log --oneline -1
+
+Stop here. Do not interpret the results.
+```
