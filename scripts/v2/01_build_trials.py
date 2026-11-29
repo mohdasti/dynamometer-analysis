@@ -154,10 +154,33 @@ def main() -> None:
     k = ["subject_id", "session_num", "run_num", "task_modality", "trial_num"]
     chk = trials.merge(beh[k + ["is_high"]], on=k, how="left")
     bad = chk[chk["is_high"] != chk["log_high"]]
-    n_all, n_hi_all, n_part_all = len(trials), int(trials["log_high"].sum()), trials["subject_id"].nunique()
+    n_matched = len(trials)
+    n_hi_matched = int(trials["log_high"].sum())
+    n_part_matched = trials["subject_id"].nunique()
     if len(bad):
         bad.to_csv(PRIV / "grip_level_mismatch.csv", index=False)
         sys.exit(f"ABORT: {len(bad)} trials where log 'Hi Grip?' != v3 grip level. See outputs/v2/private/grip_level_mismatch.csv")
+    # Responses faster than 200 ms after the response screen are invalid (Sun et al.; author, 2026-11-28).
+    rt = beh[k + ["same_diff_resp_secs"]].drop_duplicates(k)
+    rt["rt"] = pd.to_numeric(rt["same_diff_resp_secs"], errors="coerce")
+    trials = trials.merge(rt[k + ["rt"]], on=k, how="left")
+    fast = trials["rt"] < 0.200
+    n_fast = int(fast.fillna(False).sum())
+    n_fast_hi = int((fast.fillna(False) & trials["log_high"]).sum())
+    trials_fast_participants = trials.loc[fast.fillna(False), "subject_id"].nunique()
+    fast_keys = set(zip(
+        trials.loc[fast.fillna(False), "subject_id"],
+        trials.loc[fast.fillna(False), "session_num"].astype(int),
+        trials.loc[fast.fillna(False), "run_num"].astype(int),
+        trials.loc[fast.fillna(False), "task_modality"],
+        trials.loc[fast.fillna(False), "trial_num"].astype(int),
+    ))
+    trials = trials.loc[~fast.fillna(False)].drop(columns="rt").reset_index(drop=True)
+    samples = [s for s in samples if (
+        s["subject_id"].iloc[0], int(s["session_num"].iloc[0]), int(s["run_num"].iloc[0]),
+        s["task_modality"].iloc[0], int(s["trial_num"].iloc[0]),
+    ) not in fast_keys]
+    n_all, n_hi_all, n_part_all = len(trials), int(trials["log_high"].sum()), trials["subject_id"].nunique()
     trials = trials[trials["log_high"]].reset_index(drop=True)
     trials.to_csv(PRIV / "trials_high.csv", index=False)
     pd.concat(samples, ignore_index=True).to_csv(PRIV / "gauge_samples.csv.gz", index=False, compression="gzip")
@@ -170,9 +193,13 @@ def main() -> None:
              high=np.nan, low=np.nan),
         dict(step="runs kept (file selected and log found)", participants=np.nan,
              trials=int(trials.groupby(["subject_id", "session_num", "run_num", "task_modality"]).ngroups), high=np.nan, low=np.nan),
-        dict(step="trials kept (in-scanner grip + log, v3-matched)", participants=n_part_all,
+        dict(step="trials matched (in-scanner grip + log, v3-matched)", participants=n_part_matched,
+             trials=n_matched, high=n_hi_matched, low=n_matched - n_hi_matched),
+        dict(step="excluded: RT < 0.200 s from response screen", participants=int(trials_fast_participants),
+             trials=n_fast, high=n_fast_hi, low=n_fast - n_fast_hi),
+        dict(step="trials kept after RT exclusion", participants=n_part_all,
              trials=n_all, high=n_hi_all, low=n_all - n_hi_all),
-        dict(step="CHECK (not excluded): v3 trials with RT < 0.200 s from response screen", participants=np.nan,
+        dict(step="v3 trials with RT < 0.200 s (includes runs not kept)", participants=np.nan,
              trials=int((pd.to_numeric(beh["same_diff_resp_secs"], errors="coerce") < 0.200).sum()), high=np.nan, low=np.nan),
     ]
     pd.DataFrame(flow).to_csv(OUT / "flow.csv", index=False)

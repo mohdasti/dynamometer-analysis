@@ -44,9 +44,14 @@ load_grip <- function(min_trials = MIN_TRIALS, paths = v2_paths()) {
 load_model_data <- function(min_trials = MIN_TRIALS, paths = v2_paths()) {
   g <- load_grip(min_trials, paths)
   flow <- attr(g, "flow")
-  b <- fread(paths$beh, select = c(K, "resp_is_diff", "stim_level_index"))
+  b <- fread(paths$beh, select = c(K, "resp_is_diff", "stim_level_index", "same_diff_resp_secs"))
   b[, resp_is_diff := as.integer(tolower(as.character(resp_is_diff)) %in% c("true", "1"))]
+  b[, rt := as.numeric(same_diff_resp_secs)]
   d <- merge(g, b, by = K, all.x = FALSE)
+  fast <- d[!is.na(rt) & rt < 0.200]
+  d <- d[is.na(rt) | rt >= 0.200]
+  flow <- rbind(flow, data.table(step = "excluded: RT < 0.200 s from response screen",
+                                 participants = uniqueN(fast$subject_id), trials = nrow(fast)))
   d <- d[!is.na(resp_is_diff) & !is.na(stim_level_index)]
   d[, level := factor(stim_level_index, levels = 0:4, labels = paste0("L", 0:4))]
   flow <- rbind(flow, data.table(step = "with response and stimulus level", participants = uniqueN(d$subject_id), trials = nrow(d)))

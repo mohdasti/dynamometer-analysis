@@ -176,3 +176,53 @@ Do not commit anything after Step 4. Do not push. Do not run 04_sensitivity_sim.
 ```
 
 Paste the full reply into the chat.
+
+---
+
+## Prompt 3e — commit the RT exclusion, then two read-only checks (no outcome models)
+
+```
+You are working in the git repository dynamometer-analysis, at the repo root. Do not edit any file content yourself except by copying. Do not push. Do not merge. Do not run 04_sensitivity_sim.R.
+
+STEP 1. Run: git log --oneline -1
+  It must show 435046e. If not, STOP and show me the output.
+
+STEP 2. Run: git status --short
+  Expected, and nothing else:
+   M docs/revision_decision_log.md
+   M scripts/v2/01_build_trials.py
+   M scripts/v2/03_validity.R
+   M scripts/v2/v2_data.R
+  ?? outputs/
+  If anything else appears, STOP and show me the output.
+
+STEP 3. Copy from BUNDLE (replace BUNDLE with the real path I give you), overwriting:
+  BUNDLE/docs/revision_decision_log.md    -> docs/revision_decision_log.md
+  BUNDLE/docs/cursor_prompts_phase3.md    -> docs/cursor_prompts_phase3.md
+  BUNDLE/scripts/v2/diag_rt_reference.py  -> scripts/v2/diag_rt_reference.py   (new)
+  Do NOT touch scripts/v2/01_build_trials.py, scripts/v2/v2_data.R or scripts/v2/03_validity.R: keep your local versions.
+
+STEP 4. Run exactly:
+  git add docs/revision_decision_log.md docs/cursor_prompts_phase3.md scripts/v2/01_build_trials.py scripts/v2/v2_data.R scripts/v2/03_validity.R scripts/v2/diag_rt_reference.py
+  git commit -m "v2: exclude responses < 200 ms after the response screen; Vernier confirmed; RT reference check" -m "Decision log I3, G1d (author, 2026-11-28)." -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01Cwpeoimu8cYFYXvZJ46T3v"
+  Then run: git log --oneline -1   and show me the output.
+
+STEP 5. Run: python3 scripts/v2/diag_rt_reference.py
+  Show me the full output.
+
+STEP 6. Run: python3 scripts/v2/diag_run_coverage.py
+  Show me the FULL output in this chat. It contains participant IDs: show it here only; never write it into any tracked file and never commit it.
+
+STEP 7. Run: python3 scripts/v2/03a_outside_mvc.py
+  Show me the full output.
+
+STEP 8. Run: python3 -c "import json; v=json.load(open('outputs/v2/validity.json')); [print(t, k, {kk: round(vv,4) for kk,vv in d.items()}) for t in ('aud','vis') for k,d in v[t]['drivers'].items()]"
+  Show me the full output.
+
+STEP 9. Run: git status --short
+  The only allowed line is "?? outputs/".
+
+Stop here.
+```
+
+Paste the full reply into the chat.
